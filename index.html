@@ -102,6 +102,28 @@ a.creator-mail:focus-visible{outline:2px solid #9ac7ee;outline-offset:3px}
 #lensPanel .screen-guide dd{margin:0;overflow-wrap:anywhere}
 #lensPanel .screen-guide .guide-foot{font-size:10px;line-height:1.55;margin-top:6px}
 @media(min-width:1100px) and (min-height:600px){#lensPanel{overflow-y:auto;scrollbar-width:thin}#lensPanel .screen-guide{font-size:10px;margin-top:8px;padding-top:7px}#lensPanel .screen-guide h3{font-size:11px}#lensPanel .screen-guide dl{column-gap:8px;row-gap:3px;margin:5px 0}#lensPanel .screen-guide .guide-foot{font-size:9px}}
+
+/* Narrow-screen layout: keep the original live canvas visible while controls scroll. */
+@media (max-width: 700px), (max-width: 900px) and (max-height: 500px) {
+  main { padding: 10px 12px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .workspace, #cameraPanel { display: contents; }
+  #cameraPanel > .panelhead { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+  #cameraPanel > .view {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+    width: min(100%, 74.66vh); width: min(100%, 74.66dvh);
+    aspect-ratio: 16 / 9; height: auto; margin: 0 auto;
+    border: 1px solid var(--line); border-radius: 0 0 8px 8px;
+    box-shadow: 0 7px 16px #000b; background: #080a0d;
+  }
+  #cameraPanel > .hint { margin-bottom: 12px; background: var(--panel); border-radius: 0 0 10px 10px; }
+  #mapPanel, #lensPanel { margin-top: 12px; }
+  .lights { grid-template-columns: 1fr; }
+  .light-body { grid-template-columns: 1fr 1fr; }
+  .light-body .wide { grid-column: 1 / -1; }
+  #lensPanel .camera-sliders { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  button, select { min-height: 36px; }
+  input[type=range] { min-height: 28px; touch-action: pan-x; }
+}
 </style>
 </head>
 <body>
@@ -621,7 +643,7 @@ window.addEventListener('pagehide',()=>{window.__interviewLightingMonitor.isActi
 window.addEventListener('pageshow',()=>{window.__interviewLightingMonitor.isActive=true;});
 
 // Render at native output pixels, not an enlarged 768px preview.
-let outputQuality=1080,outputDraftUntil=0,outputRefineTimer=0;
+let outputQuality=window.matchMedia('(max-width: 900px) and (pointer: coarse)').matches?720:1080,outputDraftUntil=0,outputRefineTimer=0;
 let outputLimits={width:4096,height:4096};
 function initOutputLimits(){
  try{const viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS),buffer=gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);if(viewport&&viewport.length===2&&Number.isFinite(buffer)&&buffer>0)outputLimits={width:Math.min(viewport[0],buffer),height:Math.min(viewport[1],buffer)};}catch(error){}

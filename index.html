@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Heo, Jeong">
-<title>Interview Lighting and Camera Simulator V2.1</title>
+<title>Interview Lighting and Camera Simulator V2.2</title>
 <style>
 :root{color-scheme:dark;--bg:#101419;--panel:#191f27;--line:#343e4c;--muted:#a9b5c4;--text:#eef3f9;--accent:#9ac7ee;--key:#ffd08a;--fill:#91ccff;--back:#d0adff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}header{padding:22px 28px 18px;border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:center;justify-content:space-between}h1{font-size:24px;letter-spacing:-1px;margin:2px 0}h2{font-size:15px;margin:0}p{margin:4px 0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent)}.sub,.muted{color:var(--muted);font-size:12px}.tag{border:1px solid var(--line);border-radius:30px;padding:5px 11px;white-space:nowrap;color:var(--muted);font-size:12px}main{max-width:1600px;margin:auto;padding:20px 28px 32px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}button,select{font:inherit;color:var(--text);background:#252e39;border:1px solid #485667;border-radius:7px;padding:8px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--accent);background:#303f50}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button.active{background:#29435d;border-color:#9ac7ee}button:disabled{opacity:.45;cursor:default}.spacer{flex:1}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.panelhead{padding:13px 16px;display:flex;gap:10px;justify-content:space-between;align-items:center}.view{position:relative;aspect-ratio:16/9;background:#080a0d;overflow:hidden}.view canvas{display:block;width:100%;height:100%}.view .badge{position:absolute;top:13px;left:15px;font-size:11px;letter-spacing:1px;color:#d8e7f7;background:#101419bc;padding:4px 8px;border-radius:4px;pointer-events:none}#before{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.view.frozen #before{display:block}.view.frozen .badge{color:#ffd08a}.mapwrap{height:340px;position:relative;background:#151b22}#map{width:100%;height:100%;display:block;touch-action:none}.hint{padding:10px 16px;color:var(--muted);font-size:12px}.camera{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:14px 16px;border-top:1px solid var(--line)}label.range{display:block;font-size:12px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.value{font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}input[type=range]{width:100%;accent-color:var(--accent);margin:9px 0 2px;cursor:pointer}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle}.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.light-card{border-top:3px solid var(--lamp)}.light-title{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--lamp)}.light-body{padding:0 16px 15px;display:grid;grid-template-columns:1fr 1fr;gap:11px 18px}.wide{grid-column:1/-1}.light-card.selected{outline:1px solid var(--lamp)}.light-card.off .light-body{opacity:.48}.smallbtn{padding:3px 9px;font-size:12px}.lesson{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;padding:18px 20px}.lesson h2{margin-bottom:8px}.lesson ol{padding-left:20px;margin:6px 0}.lesson li{margin-bottom:6px}.note{color:var(--muted);font-size:12px}.status{min-height:22px;font-size:12px;color:var(--accent);margin:8px 0}footer{font-size:11px;color:var(--muted);margin-top:14px}#error{display:none;position:absolute;inset:0;padding:30px;background:#171c24;color:#ffcfb3}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}kbd{border:1px solid var(--line);padding:0 5px;border-radius:3px}.viewtools{display:flex;gap:6px;align-items:center}#compareBtn{touch-action:none;user-select:none} @media(max-width:950px){main{padding:16px}.workspace{grid-template-columns:1fr}.mapwrap{height:340px}.lights{gap:10px}.light-body{grid-template-columns:1fr}.wide{grid-column:auto}.lesson{grid-template-columns:1fr}header{padding:18px}}@media(max-width:640px){.lights{grid-template-columns:1fr}.light-body{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}header .tag{display:none}h1{font-size:21px}.camera{gap:12px}.panelhead{padding:12px}.viewtools{flex-wrap:wrap}.spacer{display:none}}
 .camera-controls{padding:16px;border-top:1px solid var(--line)}.camera-sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:14px 0}.lens-buttons{display:flex;gap:6px;flex-wrap:wrap}.lens-buttons button{padding:4px 8px;font-size:12px}.legend{flex-wrap:wrap}#lensReadout{color:#7be0b5}.viewtools{flex-wrap:wrap;justify-content:flex-end}#openMonitor{border-color:#7294ad;color:#cde6fc;white-space:nowrap}
@@ -128,21 +128,33 @@ a.creator-mail:focus-visible{outline:2px solid #9ac7ee;outline-offset:3px}
 }
 #compareFloat { display: none; position: absolute; right: 8px; bottom: 8px; z-index: 5; min-height: 34px; padding: 4px 10px; font-size: 12px; border-radius: 8px; border: 1px solid var(--line); background: #101419cc; color: var(--text); -webkit-user-select: none; user-select: none; touch-action: none; }
 #compareFloat:disabled { opacity: .35; }
-/* Landscape phone (V2.1): preview left (fixed), controls right (scroll). */
+/* Landscape phone (V2.2): menu closed = full-screen preview; menu open = preview left (fixed) + controls right (scroll). */
+#landMenuBtn { display: none; }
 @media (max-width: 1000px) and (max-height: 520px) and (orientation: landscape) {
-  main { display: grid; grid-template-columns: minmax(0, 54%) minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: start; padding: 8px 10px; }
-  main > *, #cameraPanel > .panelhead, #cameraPanel > .hint { grid-column: 2; }
-  #cameraPanel > .panelhead { margin-top: 0; }
-  #cameraPanel > .view {
-    grid-column: 1; grid-row: 1 / span 40; align-self: start; top: 0;
-    width: min(100%, calc((100dvh - 16px) * 16 / 9)); margin: 0;
-    border-radius: 8px;
+  #landMenuBtn { display: block; position: fixed; z-index: 90; top: 10px; right: 12px; min-height: 38px; padding: 6px 14px; font-size: 13px; border-radius: 10px; border: 1px solid #ffffff66; background: #101419d9; color: var(--text); -webkit-user-select: none; user-select: none; }
+  body:not(.ctl-open) { overflow: hidden; }
+  body:not(.ctl-open) header, body:not(.ctl-open) footer, body:not(.ctl-open) main > :not(.workspace),
+  body:not(.ctl-open) #cameraPanel > :not(.view), body:not(.ctl-open) #mapPanel, body:not(.ctl-open) #lensPanel { display: none !important; }
+  body:not(.ctl-open) #cameraPanel > .view {
+    position: fixed; inset: 0; z-index: 60; width: 100vw; width: 100dvw; height: 100vh; height: 100dvh;
+    aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: #000;
   }
+  body:not(.ctl-open) #cameraPanel > .view canvas { width: 100%; height: 100%; object-fit: contain; }
+  body:not(.ctl-open) #compareFloat { right: 12px; bottom: 12px; }
+  body.ctl-open main { display: grid; grid-template-columns: minmax(0, 54%) minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: start; padding: 8px 10px; }
+  body.ctl-open main > *, body.ctl-open #cameraPanel > .panelhead, body.ctl-open #cameraPanel > .hint { grid-column: 2; }
+  body.ctl-open #cameraPanel > .panelhead { margin-top: 0; }
+  body.ctl-open #cameraPanel > .view {
+    grid-column: 1; grid-row: 1 / span 40; align-self: start; top: 0;
+    width: min(100%, calc((100dvh - 16px) * 16 / 9)); margin: 0; border-radius: 8px;
+  }
+  body.ctl-open #landMenuBtn { top: auto; right: auto; left: 12px; bottom: 12px; }
 }
 </style>
 </head>
 <body>
-<header><div class="header-brand"><div class="eyebrow">LIGHTING LAB / 04 · V2.1</div><div class="brand-line"><h1>Interview Lighting and Camera Simulator</h1><p id="creatorCredit" class="creator-credit" lang="en">Developed &amp; published by <a class="creator-mail" href="https://www.youtube.com/@emptygarden99" target="_blank" rel="noopener noreferrer" title="Heo, Jeong · YouTube" aria-label="Heo, Jeong YouTube — 새 창으로 열기"><strong>Heo, Jeong</strong></a></p></div><p class="sub">조명·카메라 위치와 렌즈 화각을 바꾸며 구도와 명암을 비교하세요.</p></div><div class="header-actions"><span class="tag">교육용 3D · 오프라인</span><button id="controlFullscreen" type="button" aria-pressed="false">조절창 전체화면</button><button id="openHelp" type="button">실습 안내</button></div></header>
+<button id="landMenuBtn" type="button" aria-expanded="false">☰ 조절 메뉴</button>
+<header><div class="header-brand"><div class="eyebrow">LIGHTING LAB / 04 · V2.2</div><div class="brand-line"><h1>Interview Lighting and Camera Simulator</h1><p id="creatorCredit" class="creator-credit" lang="en">Developed &amp; published by <a class="creator-mail" href="https://www.youtube.com/@emptygarden99" target="_blank" rel="noopener noreferrer" title="Heo, Jeong · YouTube" aria-label="Heo, Jeong YouTube — 새 창으로 열기"><strong>Heo, Jeong</strong></a></p></div><p class="sub">조명·카메라 위치와 렌즈 화각을 바꾸며 구도와 명암을 비교하세요.</p></div><div class="header-actions"><span class="tag">교육용 3D · 오프라인</span><button id="controlFullscreen" type="button" aria-pressed="false">조절창 전체화면</button><button id="openHelp" type="button">실습 안내</button></div></header>
 <main>
 <div class="toolbar"><label for="preset" class="muted">수업 장면</label><select id="preset"><option value="basic">기본 3점 조명</option><option value="key">키라이트만</option><option value="soft">부드러운 인터뷰</option><option value="dramatic">대비가 강한 인터뷰</option><option value="rim">백라이트만</option><option value="mixed">혼합 색온도</option></select><button id="reset">처음으로</button><span class="spacer"></span><label class="output-picker" for="outputQuality">출력 <select id="outputQuality" aria-label="카메라 출력 해상도"><option value="720">HD · 1280×720</option><option value="1080" selected>FHD · 1920×1080</option><option value="2160">4K · 3840×2160</option></select></label><button id="save">설정 저장</button><button id="load">저장 설정 불러오기</button><button id="download">화면 PNG 저장</button></div>
 <div class="workspace">
@@ -290,7 +302,7 @@ precision highp float;
 varying vec2 vUV;
 uniform vec3 uPos[4];uniform vec3 uColor[4];uniform float uPower[4];uniform float uSize[4];uniform float uExposure;uniform vec3 uWhite;uniform vec3 uCamera;uniform vec3 uTarget;uniform float uTanHalf;uniform float uAperture;uniform float uFocusDistance;uniform float uFocalMeters;
 float ell(vec3 ro,vec3 rd,vec3 c,vec3 r){vec3 o=(ro-c)/r,d=rd/r;float a=dot(d,d),b=dot(o,d),q=dot(o,o)-1.;float h=b*b-a*q;if(h<0.)return 1.e5;float t=(-b-sqrt(h))/a;if(t>.001)return t;t=(-b+sqrt(h))/a;return t>.001?t:1.e5;}
-const int BODY_COUNT=69;
+const int BODY_COUNT=70;
 void shape(int i,out vec3 c,out vec3 r,out vec3 color){
 if(i==0){c=vec3(0.000000,1.640000,0.000000);r=vec3(0.188000,0.242000,0.172000);color=vec3(0.680000,0.460000,0.320000);}
 else if(i==1){c=vec3(0.000000,1.425000,-0.015000);r=vec3(0.085000,0.140000,0.085000);color=vec3(0.620000,0.420000,0.320000);}
@@ -345,9 +357,10 @@ else if(i==49){c=vec3(0.019000,1.606000,0.178000);r=vec3(0.018000,0.012000,0.018
 else if(i==50){c=vec3(0.019000,1.595000,0.188000);r=vec3(0.007000,0.004000,0.005000);color=vec3(0.130000,0.070000,0.053000);}
 else if(i==51){c=vec3(0.000000,1.659000,0.156000);r=vec3(0.023000,0.052000,0.030000);color=vec3(0.680000,0.460000,0.320000);}
 else if(i==52){c=vec3(0.000000,1.608000,0.178000);r=vec3(0.024000,0.018000,0.022000);color=vec3(0.680000,0.460000,0.320000);}
-else if(i==53){c=vec3(0.000000,1.529000,0.157000);r=vec3(0.060000,0.005500,0.008000);color=vec3(0.360000,0.205000,0.167000);}
-else if(i==54){c=vec3(0.000000,1.516000,0.153000);r=vec3(0.060000,0.006000,0.009000);color=vec3(0.420000,0.266000,0.216000);}
-else if(i==55){c=vec3(0.000000,1.522000,0.158000);r=vec3(0.060000,0.001300,0.002000);color=vec3(0.180000,0.100000,0.077000);}
+else if(i==53){c=vec3(0.,1.5300,0.1565);r=vec3(0.058,0.0052,0.0078);color=vec3(0.360000,0.205000,0.167000);}
+else if(i==54){c=vec3(0.,1.5070,0.1535);r=vec3(0.056,0.0062,0.0090);color=vec3(0.420000,0.266000,0.216000);}
+else if(i==55){c=vec3(0.,1.5180,0.149);r=vec3(0.050,0.0072,0.004);color=vec3(0.05,0.012,0.012);}
+else if(i==69){c=vec3(0.,1.5225,0.1525);r=vec3(0.038,0.0050,0.0035);color=vec3(0.82,0.78,0.70);}
 else if(i==56){c=vec3(0.000000,1.460000,0.097000);r=vec3(0.085000,0.052000,0.053000);color=vec3(0.620000,0.420000,0.320000);}
 else if(i==57){c=vec3(0.000000,1.826000,-0.025000);r=vec3(0.185000,0.060000,0.158000);color=vec3(0.030000,0.027000,0.025000);}
 else if(i==58){c=vec3(0.000000,1.712000,-0.135000);r=vec3(0.167000,0.138000,0.046000);color=vec3(0.035000,0.031000,0.028000);}
@@ -376,17 +389,20 @@ if(i==60)y=vec3(-0.449404,-0.749006,0.486854);
 if(i==62)y=vec3(0.449404,-0.749006,0.486854);
 vec3 z=normalize(cross(vec3(1.,0.,0.),y));vec3 x=normalize(cross(y,z));return mat3(x,y,z);}
 vec3 toLocal(vec3 a,mat3 b){return vec3(dot(a,b[0]),dot(a,b[1]),dot(a,b[2]));}
-// Continuous upper/lower lips; curvature raises both corners of each single volume.
-vec3 lipLocal(vec3 p,vec3 c){vec3 q=p-c;q.y-=5.5555556*q.x*q.x;q.z+=1.8*q.x*q.x;return q;}
-float lipDistance(vec3 p,vec3 c,vec3 r){return (length(lipLocal(p,c)/r)-1.)*min(r.y,r.z)/1.8;}
-float lipHit(vec3 ro,vec3 rd,vec3 c,vec3 r){
- vec3 mid=c+vec3(0.,.010,-.00324),extent=vec3(r.x,r.y+.010,r.z+.00324);
+// Smile lips (V2.2): each lip / tooth volume has its own corner-lift curvature, so both lips meet at the mouth corners.
+float lipK(int i){return i==53?6.:(i==54?11.:(i==55?8.5:8.));}
+bool isLip(int i){return (i>=53&&i<=55)||i==69;}
+vec3 lipLocal(vec3 p,vec3 c,float k){vec3 q=p-c;q.y-=k*q.x*q.x;q.z+=1.8*q.x*q.x;return q;}
+float lipDistance(vec3 p,vec3 c,vec3 r,float k){return (length(lipLocal(p,c,k)/r)-1.)*min(r.y,r.z)/1.8;}
+float lipHit(vec3 ro,vec3 rd,vec3 c,vec3 r,float k){
+ float hy=.5*k*r.x*r.x,hz=.9*r.x*r.x;
+ vec3 mid=c+vec3(0.,hy,-hz),extent=vec3(r.x,r.y+hy,r.z+hz);
  vec3 d=vec3(abs(rd.x)<.000001?.000001:rd.x,abs(rd.y)<.000001?.000001:rd.y,abs(rd.z)<.000001?.000001:rd.z);
  vec3 ta=(mid-extent-ro)/d,tb=(mid+extent-ro)/d,lo=min(ta,tb),hi=max(ta,tb);
  float t=max(.001,max(max(lo.x,lo.y),lo.z)),end=min(min(hi.x,hi.y),hi.z);
  if(t>end)return 1.e5;
- for(int k=0;k<96;k++){
-  float h=abs(lipDistance(ro+rd*t,c,r));
+ for(int n=0;n<110;n++){
+  float h=abs(lipDistance(ro+rd*t,c,r,k));
   if(h<.000008)return t;
   t+=max(h,.000004);if(t>end)break;
  }
@@ -395,12 +411,15 @@ float lipHit(vec3 ro,vec3 rd,vec3 c,vec3 r){
 
 float headEll(vec3 p,vec3 c,vec3 r){vec3 q=p-c;float a=length(q/r);float b=length(q/(r*r));return a*(a-1.)/max(b,.00001);}
 float headJoin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+// V2.2: real nostril openings (the old dark "beans" sat on top of the nose tip).
+float nostrilDistance(vec3 p){return headEll(vec3(abs(p.x),p.y,p.z),vec3(.0105,1.5885,.1855),vec3(.0058,.0052,.0075));}
+const float BEARD_AMOUNT=0.; // V2.2: no mustache / jaw stubble (set to 1. to bring it back)
 float beardArea(vec3 p){
  float ax=abs(p.x);
  float jaw=(1.-smoothstep(1.514,1.535,p.y))*smoothstep(1.407,1.455,p.y)*(1.-smoothstep(.085,.145,ax));
  float upper=(1.-smoothstep(.050,.083,ax));
  float must=(1.-smoothstep(.004,.010,abs(p.y-(1.553+.012*pow(ax/.083,2.)))))*upper*smoothstep(.002,.014,ax);
- return clamp(max(jaw,must)*smoothstep(.065,.11,p.z),0.,1.);
+ return BEARD_AMOUNT*clamp(max(jaw,must)*smoothstep(.065,.11,p.z),0.,1.);
 }
 float hairArea(vec3 p){float threshold=mix(1.69,1.785,smoothstep(-.08,.15,p.z));return smoothstep(threshold,threshold+.009,p.y);}
 float headDistance(vec3 p){
@@ -408,6 +427,7 @@ float headDistance(vec3 p){
  h=headJoin(h,headEll(p,vec3(0.,1.648,.142),vec3(.023,.069,.035)),.025);
  h=headJoin(h,headEll(p,vec3(0.,1.605,.169),vec3(.027,.022,.030)),.018);
  h=headJoin(h,headEll(p,vec3(0.,1.473,.100),vec3(.075,.044,.047)),.038);
+ h=-headJoin(-h,nostrilDistance(p),.0035);
  return h-.0025*beardArea(p)-.002*hairArea(p);
 }
 float headRay(vec3 ro,vec3 rd){
@@ -418,8 +438,8 @@ float headRay(vec3 ro,vec3 rd){
  return 1.e5;
 }
 vec3 headNormal(vec3 p){float e=.0003;return normalize(vec3(headDistance(p+vec3(e,0,0))-headDistance(p-vec3(e,0,0)),headDistance(p+vec3(0,e,0))-headDistance(p-vec3(0,e,0)),headDistance(p+vec3(0,0,e))-headDistance(p-vec3(0,0,e))));}
-float bodyHit(int i,vec3 ro,vec3 rd,vec3 c,vec3 r){if(i==0)return headRay(ro,rd);if(i==19||i==42||i==26||i==49||i==51||i==52||i==56||i==20||i==43||i==57||i==58||i==59||i==61||i==68)return 1.e5;if(i>=53&&i<=55)return lipHit(ro,rd,c,r);mat3 b=bodyBasis(i);return ell(toLocal(ro-c,b),toLocal(rd,b),vec3(0.),r);}
-vec3 bodyNormal(int i,vec3 p,vec3 c,vec3 r){if(i==0)return headNormal(p);if(i>=53&&i<=55){vec3 q=lipLocal(p,c)/(r*r);return normalize(vec3(q.x-11.1111112*(p.x-c.x)*q.y+3.6*(p.x-c.x)*q.z,q.y,q.z));}mat3 b=bodyBasis(i);return normalize(b*(toLocal(p-c,b)/(r*r)));}
+float bodyHit(int i,vec3 ro,vec3 rd,vec3 c,vec3 r){if(i==0)return headRay(ro,rd);if(i==19||i==42||i==26||i==49||i==51||i==52||i==56||i==20||i==43||i==57||i==58||i==59||i==61||i==68||i==27||i==50)return 1.e5;if(isLip(i))return lipHit(ro,rd,c,r,lipK(i));mat3 b=bodyBasis(i);return ell(toLocal(ro-c,b),toLocal(rd,b),vec3(0.),r);}
+vec3 bodyNormal(int i,vec3 p,vec3 c,vec3 r){if(i==0)return headNormal(p);if(isLip(i)){float k=lipK(i);vec3 q=lipLocal(p,c,k)/(r*r);return normalize(vec3(q.x-2.*k*(p.x-c.x)*q.y+3.6*(p.x-c.x)*q.z,q.y,q.z));}mat3 b=bodyBasis(i);return normalize(b*(toLocal(p-c,b)/(r*r)));}
 // Analytic cabinet: 7 bays x 6 tiers, 9 individually sized books per bay.
 // All coordinates are metres. Wall/back = Z -3.00, cabinet front = -2.60.
 const float FAR=100000.;
@@ -508,6 +528,7 @@ void main(){
    float grain=fract(sin(dot(floor(p*1400.),vec3(12.9898,78.233,37.719)))*43758.5453);
    albedo=mix(albedo,vec3(.065,.048,.038)*(.80+.4*grain),beard*.87);
    albedo=mix(albedo,vec3(.033,.028,.025)*(.8+.4*grain),hairArea(p));
+   albedo*=mix(.10,1.,smoothstep(.0003,.0032,nostrilDistance(p)));
   }
   if(i==68){float grain=fract(sin(dot(floor(p*1100.),vec3(12.9898,78.233,37.719)))*43758.5453);albedo*=.82+.33*grain;}
   found=true;subject=true;}}
@@ -626,6 +647,14 @@ m.addEventListener('touchstart',e=>{const t=e.touches[0],r=m.getBoundingClientRe
 state.lights.forEach((l,i)=>{const p=project(l.x,l.z);if(Math.hypot(x-p.x,y-p.y)<24)hit=true;});
 const cp=cameraPosition(),cam=project(cp[0],cp[2]);if(Math.hypot(x-cam.x,y-cam.y)<22)hit=true;
 if(hit&&e.cancelable)e.preventDefault();},{passive:false});})();
+/* V2.2 landscape: full-screen preview <-> controls toggle */
+(function(){const btn=$('landMenuBtn');if(!btn)return;const land=window.matchMedia('(max-width: 1000px) and (max-height: 520px) and (orientation: landscape)');
+function paint(){const open=document.body.classList.contains('ctl-open');btn.textContent=open?'✕ 닫고 전체 화면':'☰ 조절 메뉴';btn.setAttribute('aria-expanded',String(open));}
+function toggle(){document.body.classList.toggle('ctl-open');paint();window.scrollTo(0,0);setTimeout(()=>{window.dispatchEvent(new Event('resize'));},60);}
+btn.addEventListener('click',toggle);
+const reset=()=>{document.body.classList.remove('ctl-open');paint();setTimeout(()=>{window.dispatchEvent(new Event('resize'));},60);};
+if(land.addEventListener)land.addEventListener('change',reset);else if(land.addListener)land.addListener(reset);paint();})();
+
 
 $('download').onclick=()=>{if(!ready)return;render(true);const out=document.createElement('canvas');out.width=1280;out.height=965;const c=out.getContext('2d');c.fillStyle='#101419';c.fillRect(0,0,out.width,out.height);c.drawImage($('render'),0,0,1280,720);c.font='18px system-ui';c.fillStyle='#eef3f9';c.fillText('Interview Lighting and Camera Simulator  |  WB '+state.wb+' K · f/'+state.camera.aperture.toFixed(1)+' · 1/'+state.camera.shutter+' s · 초점 '+focusDistance().toFixed(2)+' m',26,756);c.font='16px system-ui';state.lights.forEach((l,i)=>{c.fillStyle=colors[i];c.fillText(names[i]+' '+(l.on?'ON':'OFF')+' · '+l.power+'% · '+l.temp+' K · 위치 '+[l.x,l.y,l.z].map(n=>n.toFixed(2)).join(', ')+' m · 광원 '+l.size.toFixed(2)+' m',26,789+i*25);});c.fillStyle='#7be0b5';c.fillText('카메라 '+state.camera.angle.toFixed(1)+'° · 수평 거리 '+state.camera.distance.toFixed(2)+' m · 높이 '+state.camera.height.toFixed(2)+' m · TILT '+signedDegrees(state.camera.tilt),26,918);c.fillText('렌즈 '+state.camera.focal.toFixed(1)+' mm · PAN '+signedDegrees(cameraOrientation().pan)+' · 수평 화각 '+lensAngles(state.camera.focal).horizontal.toFixed(1)+'° · 센서 36 × 20.25 mm',26,945);const a=document.createElement('a');a.download='인터뷰_조명_'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';a.href=out.toDataURL('image/png');a.click();tell('현재 화면과 조명 수치가 포함된 PNG를 저장했습니다.');};
 $('render').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('그래픽 연결이 중단되었습니다. 페이지를 새로고침해 주세요. 저장하지 않은 설정은 초기화됩니다.');});

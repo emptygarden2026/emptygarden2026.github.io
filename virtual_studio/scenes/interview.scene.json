@@ -1,0 +1,250 @@
+{
+  "format": "emptygarden.scene",
+  "schema": 2,
+  "version": "0.2",
+  "name": "창가의 인터뷰",
+  "env": "studio",
+  "len": 12,
+  "items": [
+    {
+      "id": "a",
+      "type": "cam",
+      "name": "CAM A · Medium",
+      "c": "#6de2c8",
+      "w": 0.4,
+      "h": 0.4,
+      "d": 0.5,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": -0.32,
+          "y": 1.27,
+          "z": -3.5,
+          "r": 180,
+          "lens": 52,
+          "tilt": -3.3
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "type": "cam",
+      "name": "CAM B · Single",
+      "c": "#9aafff",
+      "w": 0.4,
+      "h": 0.4,
+      "d": 0.5,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": -1.94,
+          "y": 1.26,
+          "z": -2.46,
+          "r": 142,
+          "lens": 85,
+          "tilt": -1.4
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "type": "actor",
+      "name": "Guest",
+      "c": "#bd643a",
+      "w": 0.55,
+      "h": 1.76,
+      "d": 0.32,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "r": -7,
+          "lens": 35,
+          "tilt": 0
+        }
+      ],
+      "sitting": true,
+      "seat": 0.47,
+      "head": -8
+    },
+    {
+      "id": "seat",
+      "type": "chair",
+      "name": "Oak chair",
+      "c": "#754934",
+      "w": 0.58,
+      "h": 0.98,
+      "d": 0.56,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "r": -7,
+          "lens": 35,
+          "tilt": 0
+        }
+      ],
+      "seat": 0.47
+    },
+    {
+      "id": "back",
+      "type": "wall",
+      "name": "Backdrop",
+      "c": "#486068",
+      "w": 12,
+      "h": 4,
+      "d": 0.15,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.9,
+          "r": 0,
+          "lens": 35,
+          "tilt": 0
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "type": "wall",
+      "name": "Panel",
+      "c": "#b79c7c",
+      "w": 1.8,
+      "h": 4,
+      "d": 0.16,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": 2.3,
+          "y": 0,
+          "z": 2.7,
+          "r": 0,
+          "lens": 35,
+          "tilt": 0
+        }
+      ]
+    },
+    {
+      "id": "plant",
+      "type": "tree",
+      "name": "Fig",
+      "c": "#679174",
+      "w": 0.84,
+      "h": 1.78,
+      "d": 0.9,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": 1.25,
+          "y": 0,
+          "z": 1.5,
+          "r": 0,
+          "lens": 35,
+          "tilt": 0
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "type": "table",
+      "name": "Side table",
+      "c": "#ab7955",
+      "w": 0.75,
+      "h": 0.66,
+      "d": 0.65,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": -0.96,
+          "y": 0,
+          "z": 0.04,
+          "r": 0,
+          "lens": 35,
+          "tilt": 0
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "type": "light",
+      "name": "Key · warm",
+      "c": "#ffbf70",
+      "w": 0.35,
+      "h": 0.35,
+      "d": 0.35,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": -1.8,
+          "y": 2.1,
+          "z": -1.7,
+          "r": 46,
+          "lens": 35,
+          "tilt": -22
+        }
+      ],
+      "kelvin": 4200,
+      "power": 1.5,
+      "beam": 72
+    },
+    {
+      "id": "fill",
+      "type": "light",
+      "name": "Fill · cool",
+      "c": "#ffe8a5",
+      "w": 0.35,
+      "h": 0.35,
+      "d": 0.35,
+      "sensor": 36,
+      "aim": "",
+      "ease": "linear",
+      "keys": [
+        {
+          "f": 0,
+          "x": 1.65,
+          "y": 1.63,
+          "z": -1.55,
+          "r": -46,
+          "lens": 35,
+          "tilt": -17
+        }
+      ],
+      "kelvin": 6500,
+      "power": 0.68,
+      "beam": 95
+    }
+  ]
+}

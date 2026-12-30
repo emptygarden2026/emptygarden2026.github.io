@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>렌즈·심도·배율·노출 시뮬레이터 V1.6</title>
+<title>렌즈·피사계심도·배율·노출 시뮬레이터 V1.7</title>
 <style>
 .vl-back{display:inline-flex;align-items:center;gap:4px;color:inherit;opacity:.85;text-decoration:none;border:1px solid currentColor;border-radius:20px;padding:1px 10px;font:600 11px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:0;white-space:nowrap;flex:0 0 auto;margin-right:8px;vertical-align:middle}.vl-back:hover,.vl-back:focus-visible{opacity:1}
 
@@ -123,10 +123,21 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
 @media (max-width:400px){.tabs button{font-size:12px;padding:9px 2px}}
 .tabs button{white-space:nowrap}
 .credit{text-align:center;color:var(--mut);font-size:12px;padding:6px 0 18px;grid-column:1/-1}
+.brand{min-width:0}.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--mut);margin-bottom:4px}.eyebrow .vl-back{color:var(--mut)}
+.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lang button{border:0;background:var(--card2);color:var(--mut);font:700 12px system-ui,sans-serif;padding:5px 11px;cursor:pointer}
+.lang button.on{background:var(--ac);color:#201800}
+.tools .lang{display:none}
+.tools .lang button{padding:0 11px}
+@media (max-height:520px) and (orientation:landscape){.tools .lang{display:inline-flex}}
+#khint{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);border-radius:10px;padding:3px 10px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+#stage:hover #khint{opacity:.9}
+.mon #khint{display:none}
+@media (pointer:coarse){#khint{display:none}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow" style="font-size:11px;letter-spacing:.08em;color:var(--mut);margin-bottom:4px"><a class="vl-back" href="/" title="Empty Garden Video Lab 표지로" style="color:var(--mut)">← Video Lab</a> LENS LAB / V1.6</div><h1>📷 렌즈 · 심도 · 배율 · 노출 시뮬레이터</h1><div class="hr"><span id="vis" title="누적 방문 수"></span><small>V1.6 · Developed &amp; published by <span class="who">Heo, Jeong</span></small></div></header>
+<header><div class="brand"><div class="eyebrow"><a class="vl-back" href="/" title="Empty Garden Video Lab 표지로" data-en-title="Empty Garden Video Lab home">← Video Lab</a> LENS LAB / V1.7</div><h1 data-en="📷 Lens · Depth of Field · Magnification · Exposure Simulator">📷 렌즈 · 피사계심도 · 배율 · 노출 시뮬레이터</h1></div><div class="hr"><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span id="vis"></span><small>V1.7 · Developed &amp; published by <span class="who">Heo, Jeong</span></small></div></header>
 <div class="app">
 
 <section id="pre">
@@ -135,81 +146,84 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
   <canvas id="noise" width="480" height="270"></canvas>
   <canvas id="ov"></canvas>
   <div id="badges"></div>
-  <div id="stBtns"><button id="mon" title="모니터 창 열기 (다른 모니터용 프리뷰 창)">🖥</button><button id="fs" title="프리뷰 전체 화면">⛶</button></div>
+  <div id="khint" data-en="W A S D move · Shift faster · R reset">W A S D 이동 · Shift 빠르게 · R 원위치</div>
+  <div id="stBtns"><button id="mon" title="모니터 창 열기 (다른 모니터용 프리뷰 창)" data-en-title="Open monitor window (preview for a second screen)">🖥</button><button id="fs" title="프리뷰 전체 화면" data-en-title="Full-screen preview">⛶</button></div>
   <div id="hud"><div class="t" id="hudt"></div>
    <div id="meter"><div class="bar"></div><div class="tick" style="left:0"></div><div class="tick" style="left:50%"></div><div class="tick" style="right:0"></div><div class="pt" id="mpt"></div><span class="lb" style="left:0">−3</span><span class="lb" style="left:calc(50% - 3px)">0</span><span class="lb" style="right:0">+3</span></div>
   </div>
  </div></div>
- <button id="gear" title="조절 메뉴 열기/닫기">⚙</button>
+ <button id="gear" title="조절 메뉴 열기/닫기" data-en-title="Show or hide controls">⚙</button>
 </section>
 
 <div id="side">
 <section id="pan" class="card">
- <div class="tools"><button class="chip" id="rst">↺ 전체 초기화</button></div>
- <div class="tabs" id="tabs"><button class="on" data-t="0">카메라·렌즈</button><button data-t="1">노출</button><button data-t="2">피사체·움직임</button></div>
+ <div class="tools"><button class="chip" id="rst" data-en="↺ Reset all">↺ 전체 초기화</button><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span></div>
+ <div class="tabs" id="tabs"><button class="on" data-t="0" data-en="Camera·Lens">카메라·렌즈</button><button data-t="1" data-en="Exposure">노출</button><button data-t="2" data-en="Subject·Motion">피사체·움직임</button></div>
 
  <div class="tp on" id="tp0">
   <div class="chips g2" id="presets">
-   <button class="chip" data-p="portrait">🧑 인물<small>얕은 심도 · 85mm ƒ/1.8</small></button>
-   <button class="chip" data-p="landscape">🏞 풍경<small>과초점·깊은 심도 · 24mm ƒ/11</small></button>
-   <button class="chip" data-p="tele">🔭 망원 압축<small>배경 압축 · 200mm ƒ/4</small></button>
-   <button class="chip" data-p="macro">🌷 근접<small>근접·얕은 심도 · 100mm ƒ/2.8</small></button>
+   <button class="chip" data-p="portrait" data-en="🧑 Portrait<small>Shallow DoF · 85mm ƒ/1.8</small>">🧑 인물<small>얕은 피사계심도 · 85mm ƒ/1.8</small></button>
+   <button class="chip" data-p="landscape" data-en="🏞 Landscape<small>Hyperfocal · 24mm ƒ/11</small>">🏞 풍경<small>과초점·깊은 피사계심도 · 24mm ƒ/11</small></button>
+   <button class="chip" data-p="tele" data-en="🔭 Compression<small>Telephoto · 200mm ƒ/4</small>">🔭 망원 압축<small>배경 압축 · 200mm ƒ/4</small></button>
+   <button class="chip" data-p="macro" data-en="🌷 Close-up<small>Shallow DoF · 100mm ƒ/2.8</small>">🌷 근접<small>근접·얕은 피사계심도 · 100mm ƒ/2.8</small></button>
   </div>
   <div class="hint phint" id="phint" style="display:none"></div>
-  <div class="row"><label>센서 크기 (카메라)</label><select id="sensor"></select></div>
-  <div class="row"><label>초점거리 <b id="vf"></b></label><input type="range" id="rf" min="0" max="1000"></div>
-  <div class="row"><label>조리개 <b id="vn"></b></label><input type="range" id="rn" min="0" max="25" step="1"></div>
-  <div class="row"><label>초점 맞춘 거리 <b id="vs"></b></label><input type="range" id="rs" min="0" max="1000"></div>
-  <div class="chk"><input type="checkbox" id="af" checked><label for="af" style="margin:0;color:var(--tx)">AF 추적 — 초점이 항상 인물에 맞음</label></div>
-  <div class="row"><label>블러 강조 <b id="vx"></b></label><input type="range" id="rx" min="10" max="30" step="1"></div>
-  <div class="hint">블러 강조 1.0× = 실제 비율 그대로. 작은 화면에서는 1.5× 정도가 보기 좋습니다.</div>
+  <div class="row"><label data-en="Sensor size (camera)">센서 크기 (카메라)</label><select id="sensor"></select></div>
+  <div class="row"><label><span data-en="Focal length">초점거리</span> <b id="vf"></b></label><input type="range" id="rf" min="0" max="1000"></div>
+  <div class="row"><label><span data-en="Aperture">조리개</span> <b id="vn"></b></label><input type="range" id="rn" min="0" max="25" step="1"></div>
+  <div class="row"><label><span data-en="Focus distance">초점 맞춘 거리</span> <b id="vs"></b></label><input type="range" id="rs" min="0" max="1000"></div>
+  <div class="chk"><input type="checkbox" id="af" checked><label for="af" style="margin:0;color:var(--tx)" data-en="AF tracking — focus stays on the person">AF 추적 — 초점이 항상 인물에 맞음</label></div>
+  <div class="row"><label><span data-en="Blur boost">블러 강조</span> <b id="vx"></b></label><input type="range" id="rx" min="10" max="30" step="1"></div>
+  <div class="hint" data-en="Blur boost 1.0× = true to life. About 1.5× reads well on small screens.">블러 강조 1.0× = 실제 비율 그대로. 작은 화면에서는 1.5× 정도가 보기 좋습니다.</div>
  </div>
 
  <div class="tp" id="tp1">
-  <div class="seg" id="xm"><button data-x="A" class="on">A 조리개 우선(자동)</button><button data-x="M">M 수동</button></div>
+  <div class="seg" id="xm"><button data-x="A" class="on" data-en="A Aperture priority">A 조리개 우선(자동)</button><button data-x="M" data-en="M Manual">M 수동</button></div>
   <div class="hint" id="xhint"></div>
-  <div class="row"><label>촬영 장소 밝기 (EV100) <b id="vev"></b></label><input type="range" id="rev" min="3" max="16" step="0.5"></div>
-  <div class="hint" style="margin-top:-6px">EV100 = ISO 100 기준 장소 밝기. 숫자가 클수록 밝은 장소이고, <b>+1 = 빛 2배(1스톱)</b>입니다.</div>
-  <div class="chips g4" id="evp"><button class="chip" data-e="7">🏠 실내<small>EV7</small></button><button class="chip" data-e="11">☁ 흐림<small>EV11</small></button><button class="chip" data-e="13">🌤 밝음<small>EV13</small></button><button class="chip" data-e="15">☀ 쾌청<small>EV15</small></button></div>
-  <div class="row"><label>조리개 <b id="vn2"></b></label><input type="range" id="rn2" min="0" max="25" step="1"></div>
-  <div class="row"><label>셔터스피드 <b id="vt"></b></label><input type="range" id="rt" min="0" max="39" step="1"></div>
+  <div class="row"><label><span data-en="Scene brightness (EV100)">촬영 장소 밝기 (EV100)</span> <b id="vev"></b></label><input type="range" id="rev" min="3" max="16" step="0.5"></div>
+  <div class="hint" style="margin-top:-6px" data-en="EV100 = scene brightness referenced to ISO 100. Higher means brighter; <b>+1 = twice the light (1 stop)</b>.">EV100 = ISO 100 기준 장소 밝기. 숫자가 클수록 밝은 장소이고, <b>+1 = 빛 2배(1스톱)</b>입니다.</div>
+  <div class="chips g4" id="evp"><button class="chip" data-e="7" data-en="🏠 Indoor<small>EV7</small>">🏠 실내<small>EV7</small></button><button class="chip" data-e="11" data-en="☁ Overcast<small>EV11</small>">☁ 흐림<small>EV11</small></button><button class="chip" data-e="13" data-en="🌤 Bright<small>EV13</small>">🌤 밝음<small>EV13</small></button><button class="chip" data-e="15" data-en="☀ Sunny<small>EV15</small>">☀ 쾌청<small>EV15</small></button></div>
+  <div class="row"><label><span data-en="Aperture">조리개</span> <b id="vn2"></b></label><input type="range" id="rn2" min="0" max="25" step="1"></div>
+  <div class="row"><label><span data-en="Shutter speed">셔터스피드</span> <b id="vt"></b></label><input type="range" id="rt" min="0" max="39" step="1"></div>
   <div class="row"><label>ISO <b id="vi"></b></label><input type="range" id="ri" min="0" max="22" step="1"></div>
-  <div class="chk" id="aiw"><input type="checkbox" id="ai" checked><label for="ai" style="margin:0;color:var(--tx)">오토 ISO — 셔터가 너무 느려지면 ISO가 자동으로 올라감 (끄면 직접 조절)</label></div>
-  <div style="font-size:12px;color:var(--mut)">노출계 (0 = 적정, + 과다 / − 부족 · 한 칸 = 1스톱 = 빛 2배)</div>
+  <div class="chk" id="aiw"><input type="checkbox" id="ai" checked><label for="ai" style="margin:0;color:var(--tx)" data-en="Auto ISO — raises ISO when the shutter gets too slow (turn off to set it yourself)">오토 ISO — 셔터가 너무 느려지면 ISO가 자동으로 올라감 (끄면 직접 조절)</label></div>
+  <div style="font-size:12px;color:var(--mut)" data-en="Light meter (0 = correct, + over / − under · 1 step = 1 stop = 2× light)">노출계 (0 = 적정, + 과다 / − 부족 · 한 칸 = 1스톱 = 빛 2배)</div>
   <div class="meter2" id="m2"><i id="m2p"></i><s style="left:4px">−3</s><s style="left:calc(50% - 3px)">0</s><s style="right:4px">+3</s></div>
   <div class="hint" id="exinfo"></div>
  </div>
 
  <div class="tp" id="tp2">
-  <div class="seg" id="sm"><button data-m="A" class="on">A 인물이 움직임</button><button data-m="B">B 카메라가 움직임</button><button data-m="C">C 피사체 크기 고정</button></div>
+  <div class="seg" id="sm"><button data-m="A" class="on" data-en="A Person moves">A 인물이 움직임</button><button data-m="B" data-en="B Camera moves">B 카메라가 움직임</button><button data-m="C" data-en="C Same subject size">C 피사체 크기 고정</button></div>
   <div class="hint" id="mhint"></div>
   <div class="row"><label id="dlab">카메라 ↔ 인물 거리 <b id="vd"></b></label><input type="range" id="rd" min="0" max="1000"></div>
   <div class="chips"><button class="chip" id="walk">▶ 앞뒤로 걷기</button></div>
-  <div class="row"><label>인물 좌우 움직임 속도 <b id="vsw"></b></label><input type="range" id="rsw" min="0" max="30" step="1"></div>
-  <div class="hint">좌우로 움직이는 속도가 빠르고 셔터가 느릴수록 인물에 움직임 흔들림(모션 블러)이 생깁니다.</div>
-  <div class="chk"><input type="checkbox" id="lab" checked><label for="lab" style="margin:0;color:var(--tx)">프리뷰에 이름·거리·선명/흐림 라벨 표시</label></div>
-  <div class="chk"><input type="checkbox" id="rul" checked><label for="rul" style="margin:0;color:var(--tx)">바닥 거리 기준선·눈금 표시</label></div>
+  <div class="row"><label><span data-en="Side-to-side speed">인물 좌우 움직임 속도</span> <b id="vsw"></b></label><input type="range" id="rsw" min="0" max="30" step="1"></div>
+  <div class="hint" data-en="The faster the side-to-side movement and the slower the shutter, the more motion blur on the person.">좌우로 움직이는 속도가 빠르고 셔터가 느릴수록 인물에 움직임 흔들림(모션 블러)이 생깁니다.</div>
+  <div class="chk"><input type="checkbox" id="lab" checked><label for="lab" style="margin:0;color:var(--tx)" data-en="Show name, distance and sharp/blur labels">프리뷰에 이름·거리·선명/흐림 라벨 표시</label></div>
+  <div class="chk"><input type="checkbox" id="rul" checked><label for="rul" style="margin:0;color:var(--tx)" data-en="Show ground distance lines">바닥 거리 기준선·눈금 표시</label></div>
  </div>
 </section>
 
 <section id="dia" class="card">
- <h3>📍 거리 배치도 <span style="font-weight:400;color:var(--mut);font-size:12px">— 카메라에서 얼마나 떨어져 있나 (왼쪽=카메라)</span></h3>
+ <h3 data-en="📍 Distance map <span style='font-weight:400;color:var(--mut);font-size:12px'>— distance from the camera (left = camera)</span>">📍 거리 배치도 <span style="font-weight:400;color:var(--mut);font-size:12px">— 카메라에서 얼마나 떨어져 있나 (왼쪽=카메라)</span></h3>
  <canvas id="dcv"></canvas>
  <ul class="ex" id="dnote"></ul>
 </section>
 
 <section id="rea" class="card">
- <h3>📊 수치와 해설</h3>
+ <h3 data-en="📊 Numbers and notes">📊 수치와 해설</h3>
  <div class="grid" id="grid"></div>
  <ul class="ex" id="expl"></ul>
 </section>
-<div class="credit">V1.6 · Developed &amp; published by <span class="who">Heo, Jeong</span><br>© 2026 Heo, Jeong<span id="vnote"></span></div>
+<div class="credit">V1.7 · Developed &amp; published by <span class="who">Heo, Jeong</span><br>© 2026 Heo, Jeong<span id="vnote"></span></div>
 </div>
 </div>
 
 <script id="mainjs">
 'use strict';
 const MON=!!window.MON;
+let LANG=(()=>{try{const v=localStorage.getItem('lenslab_lang');if(v==='ko'||v==='en')return v}catch(e){}return /^ko/i.test(navigator.language||'ko')?'ko':'en'})();
+const L=(ko,en)=>LANG==='en'?en:ko;
 const BODY_HTML=(()=>{try{const b=document.body.cloneNode(true);b.querySelectorAll('script').forEach(x=>x.remove());return b.innerHTML}catch(e){return ''}})();
 const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -217,9 +231,9 @@ const CAMH=1.6, PZ0=4, M=100;
 const APS=[1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22];
 const ISOS=[50,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800];
 const SHUT=[1,1/1.25,1/1.6,1/2,1/2.5,1/3,1/4,1/5,1/6,1/8,1/10,1/13,1/15,1/20,1/25,1/30,1/40,1/50,1/60,1/80,1/100,1/125,1/160,1/200,1/250,1/320,1/400,1/500,1/640,1/800,1/1000,1/1250,1/1600,1/2000,1/2500,1/3200,1/4000,1/5000,1/6400,1/8000];
-const SENS=[['중형 44×33mm (×0.79)',0.79],['풀프레임 36×24mm (×1.0)',1],['APS-C 소니·니콘·후지 23.5×15.6mm (×1.5)',1.5],['APS-C 캐논 22.3×14.9mm (×1.6)',1.6],['마이크로 포서스 17.3×13mm (×2.0)',2],['1인치 13.2×8.8mm (×2.7)',2.7]];
+const SENS=[['중형 44×33mm (×0.79)',0.79,'Medium format 44×33mm (×0.79)'],['풀프레임 36×24mm (×1.0)',1,'Full frame 36×24mm (×1.0)'],['APS-C 소니·니콘·후지 23.5×15.6mm (×1.5)',1.5,'APS-C Sony/Nikon/Fuji 23.5×15.6mm (×1.5)'],['APS-C 캐논 22.3×14.9mm (×1.6)',1.6,'APS-C Canon 22.3×14.9mm (×1.6)'],['마이크로 포서스 17.3×13mm (×2.0)',2,'Micro Four Thirds 17.3×13mm (×2.0)'],['1인치 13.2×8.8mm (×2.7)',2.7,'1-inch 13.2×8.8mm (×2.7)']];
 const RULER=[1,2,3,5,8,12,20];
-const st={c:1,f:85,ap:APS.indexOf(2),s:3.5,af:true,xm:'A',shut:21,iso:1,autoISO:true,ev:13,mode:'A',dist:3.5,sway:0,walk:false,exag:1.5,labels:true,ruler:true,fRef:50,dRef:3,phase:0,tab:0,focusPin:false,camH:1.6};
+const st={c:1,f:85,ap:APS.indexOf(2),s:3.5,af:true,xm:'A',shut:21,iso:1,autoISO:true,ev:13,mode:'A',dist:3.5,sway:0,walk:false,exag:1.5,labels:true,ruler:true,fRef:50,dRef:3,phase:0,tab:0,focusPin:false,camX:0,camZ:0,pzW:4,camH:1.6};
 const DEF=JSON.parse(JSON.stringify(st));window.__st=st;
 let W=900,H=506,dpr=1,dirty=true;
 
@@ -263,7 +277,8 @@ function drawPerson(c){
  // 이름표
  c.fillStyle='#fff';c.fillRect(0.075,-1.29,0.1,0.056);c.strokeStyle='#bbb';c.lineWidth=0.0015;c.strokeRect(0.075,-1.29,0.1,0.056);
  c.fillStyle='#d33';c.fillRect(0.075,-1.29,0.1,0.011);
- txt(c,'Empty Garden',0.1245,-1.2445,0.0125,'#111','bold','center');
+ txt(c,'Empty',0.125,-1.2603,0.0185,'#111','bold','center');
+ txt(c,'Garden',0.125,-1.2405,0.0185,'#111','bold','center');
   // 팔
  c.fillStyle='#2d4663';
  poly(c,[[-0.245,-1.42],[-0.20,-1.45],[-0.23,-0.78],[-0.30,-0.79]]);
@@ -384,7 +399,8 @@ function drawBuilding(c){
   c.fillStyle=lit?'rgba(255,240,200,.8)':'rgba(255,255,255,.25)';c.fillRect(x,y,1.2,0.35);
   c.fillStyle='#38404a';c.fillRect(x+0.57,y,0.06,1.8);c.fillRect(x,y+0.85,1.2,0.05);}
  c.fillStyle='#3a2f2a';c.fillRect(-0.8,-2.3,1.6,2.3);c.fillStyle='#7a5a3a';c.fillRect(-0.7,-2.2,1.4,2.2);
- txt(c,'CAFE FOCUS',0,-2.55,0.45,'#fff3d0','bold','center');
+ c.fillStyle='#3a2f2a';c.fillRect(-1.85,-2.98,3.7,0.62);
+ txt(c,'Empty Garden',0,-2.52,0.45,'#fff3d0','bold','center');
 }
 const LIGHTS_FAR=[],LIGHTS_MID=[];
 (function(){const R=rng(9);const cols=['#fff1c2','#ffd27a','#ffb6d9','#9fd4ff','#d6ffd0'];
@@ -395,12 +411,12 @@ const LIGHTS_FAR=[],LIGHTS_MID=[];
 })();
 
 const OBJS={
- building:{name:'건물',icon:'🏢',x:3,z:38,x0:-8.5,x1:8.5,h:15.8,draw:drawBuilding},
- tree2:{name:'나무B',icon:'🌲',x:3.6,z:14,x0:-3.4,x1:3.4,h:7.6,draw:drawTree(2,1)},
- tree1:{name:'나무A',icon:'🌳',x:-2.7,z:9,x0:-3.4,x1:3.4,h:7.6,draw:drawTree(4,1)},
- chart:{name:'해상도판',icon:'📋',x:0.95,z:6.5,x0:-.5,x1:.5,h:1.75,draw:drawChart},
- flower:{name:'꽃',icon:'🌷',x:-0.32,z:2.2,x0:-.5,x1:.5,h:1.95,draw:drawFlower},
- person:{name:'인물',icon:'🧑',x:0,z:3.5,x0:-.45,x1:.45,h:1.8,draw:drawPerson}
+ building:{name:'건물',nameEn:'Building',icon:'🏢',x:3,z:38,x0:-8.5,x1:8.5,h:15.8,draw:drawBuilding},
+ tree2:{name:'나무B',nameEn:'Tree B',icon:'🌲',x:3.6,z:14,x0:-3.4,x1:3.4,h:7.6,draw:drawTree(2,1)},
+ tree1:{name:'나무A',nameEn:'Tree A',icon:'🌳',x:-2.7,z:9,x0:-3.4,x1:3.4,h:7.6,draw:drawTree(4,1)},
+ chart:{name:'해상도판',nameEn:'Test chart',icon:'📋',x:0.95,z:6.5,x0:-.5,x1:.5,h:1.75,draw:drawChart},
+ flower:{name:'꽃',nameEn:'Flower',icon:'🌷',x:-0.32,z:2.2,x0:-.5,x1:.5,h:1.95,draw:drawFlower},
+ person:{name:'인물',nameEn:'Person',icon:'🧑',x:0,z:3.5,x0:-.45,x1:.45,h:1.8,draw:drawPerson}
 };
 const DYN=['building','tree2','tree1','chart','flower','person'];
 
@@ -434,8 +450,8 @@ function resize(){
 function calc(){
  const c=st.c,w=36/c,N=APS[st.ap];
  let f=st.f;if(st.mode==='C')f=clamp(st.fRef*st.dist/st.dRef,14,400);
- const cam=st.mode==='A'?0:PZ0-st.dist;
- const pz=st.mode==='A'?st.dist:PZ0;
+ const cam=st.mode==='A'?st.camZ:st.pzW-st.dist;
+ const pz=st.mode==='A'?st.camZ+st.dist:st.pzW;
  const s=st.af?st.dist:st.s;
  const cL=0.03/c;
  const Hh=f*f/(N*cL)+f;
@@ -503,7 +519,7 @@ function drawGround(P){
 }
 function drawLights(key,list,P,zsort){
  const L=layers[key],c=ctxPrep(L);L.cv.style.filter='none';let any=false;
- for(const l of list){const d=l.z-P.cam;if(d<0.6)continue;const S=P.S(d);const X=W/2+l.x*S,Y=H/2+(st.camH-l.h)*S;
+ for(const l of list){const d=l.z-P.cam;if(d<0.6)continue;const S=P.S(d);const X=W/2+(l.x-st.camX)*S,Y=H/2+(st.camH-l.h)*S;
   const D=Math.max(P.cocPx(d),2);const r=D/2+0.8;if(X<-r||X>W+r||Y<-r||Y>H+r)continue;any=true;
   const a=clamp(0.9*Math.pow(3/Math.max(r,3),0.9),0.15,0.9);
   const g=c.createRadialGradient(X,Y,0,X,Y,r);
@@ -518,7 +534,7 @@ function drawObj(key,P,ex,mblur){
  const z=key==='person'?P.pz:o.z;const d=z-P.cam;
  if(d<0.3){L.cv.style.display='none';return null}
  const xo=key==='person'?ex.px:0;
- const S=P.S(d),X=W/2+(o.x+xo)*S,Y=H/2+st.camH*S;
+ const S=P.S(d),X=W/2+(o.x+xo-st.camX)*S,Y=H/2+st.camH*S;
  const l=X+o.x0*S,r=X+o.x1*S,t=Y-o.h*S,b=Y,sg=P.sigma(d);
  const mg=sg*3+20;
  const info={key,o,d,S,X,Y,l,r,t,b,sg,vis:!(r<-mg||l>W+mg||b<-mg||t>H+mg)};
@@ -570,7 +586,7 @@ function drawOverlay(P,infos,E){
  const placed=[];
  if(st.labels){c.font='700 '+fs+'px system-ui,sans-serif';c.textBaseline='middle';c.textAlign='left';
   for(const i of infos){if(!i.vis)continue;const r=P.coc(i.d)/P.cL;const sharp=r<=1.05;
-   const txtc=i.o.name+' '+fmtD(i.d)+' '+(sharp?'선명':'흐림 ×'+(r<10?r.toFixed(1):Math.round(r)));
+   const txtc=L(i.o.name,i.o.nameEn)+' '+fmtD(i.d)+' '+(sharp?L('선명','Sharp'):L('흐림 ×','Blur ×')+(r<10?r.toFixed(1):Math.round(r)));
    const tw=c.measureText(txtc).width+12,hh=fs+8;
    let cx=clamp((Math.max(i.l,0)+Math.min(i.r,W))/2-tw/2,4,W-tw-4),cy=clamp(Math.max(i.t,0)+6,4,H-hh-30);
    for(let k=0;k<8;k++){if(placed.some(p=>cx<p[0]+p[2]&&cx+tw>p[0]&&cy<p[1]+p[3]&&cy+hh>p[1]))cy+=hh+3;else break}
@@ -592,28 +608,28 @@ function setV(sel,v){const e=$(sel);if(document.activeElement!==e)e.value=v}
 let lastDia=0,diaPending=false;
 function updateUI(P,E,infos){
  // HUD
- put('#hudt','textContent',Math.round(P.f)+'mm  ƒ/'+APS[st.ap]+'  '+shutLabel(E.t)+'  ISO '+Math.round(E.iso)+'\n초점 '+fmtD(P.s));
+ put('#hudt','textContent',Math.round(P.f)+'mm  ƒ/'+APS[st.ap]+'  '+shutLabel(E.t)+'  ISO '+Math.round(E.iso)+L('\n초점 ','\nFocus ')+fmtD(P.s));
  $('#hudt').style.whiteSpace='pre';
  const pos=clamp(50+E.dev/3*50,0,100);$('#mpt').style.left=pos+'%';$('#m2p').style.left=pos+'%';
  // 배지
- const b=[];const modeNm={A:'모드 A · 인물이 움직임',B:'모드 B · 카메라가 움직임',C:'모드 C · 피사체 크기 고정'}[st.mode];
+ const b=[];const modeNm={A:L('모드 A · 인물이 움직임','Mode A · Person moves'),B:L('모드 B · 카메라가 움직임','Mode B · Camera moves'),C:L('모드 C · 피사체 크기 고정','Mode C · Same subject size')}[st.mode];
  b.push(['m',modeNm]);
- if(E.dev>0.7)b.push(['w','과다노출 — 하이라이트 손실']);
- if(E.dev<-0.7)b.push(['w','노출 부족 — 어둡고 거칠어짐']);
- if(E.t>1/Math.max(30,P.f*P.c)&&E.t>=1/30)b.push(['w','셔터 느림 — 삼각대·움직임 흔들림']);
- if(E.iso>=3200)b.push(['w','ISO 높음 — 노이즈']);
- if(APS[st.ap]>=16)b.push(['w','회절로 살짝 부드러워짐']);
+ if(E.dev>0.7)b.push(['w',L('과다노출 — 하이라이트 손실','Overexposed — highlights clipped')]);
+ if(E.dev<-0.7)b.push(['w',L('노출 부족 — 어둡고 거칠어짐','Underexposed — dark and noisy')]);
+ if(E.t>1/Math.max(30,P.f*P.c)&&E.t>=1/30)b.push(['w',L('셔터 느림 — 삼각대·움직임 흔들림','Slow shutter — tripod / motion blur')]);
+ if(E.iso>=3200)b.push(['w',L('ISO 높음 — 노이즈','High ISO — noise')]);
+ if(APS[st.ap]>=16)b.push(['w',L('회절로 살짝 부드러워짐','Slight diffraction softening')]);
  put('#badges','innerHTML',b.map(x=>'<span class="'+x[0]+'">'+x[1]+'</span>').join(''));
  // 컨트롤 표시
- put('#vf','innerHTML',Math.round(P.f)+'mm'+(st.mode==='C'?'<em>자동</em>':'')+'<em>환산 '+Math.round(P.f*P.c)+'mm</em>');
- {const apH='ƒ/'+APS[st.ap]+'<em>환산 ƒ/'+(APS[st.ap]*P.c).toFixed(1)+'</em>';put('#vn','innerHTML',apH);put('#vn2','innerHTML',apH);setV('#rn',st.ap);setV('#rn2',st.ap)}
+ put('#vf','innerHTML',Math.round(P.f)+'mm'+(st.mode==='C'?L('<em>자동</em>','<em>auto</em>'):'')+L('<em>환산 ','<em>equiv. ')+Math.round(P.f*P.c)+'mm</em>');
+ {const apH='ƒ/'+APS[st.ap]+L('<em>환산 ƒ/','<em>equiv. ƒ/')+(APS[st.ap]*P.c).toFixed(1)+'</em>';put('#vn','innerHTML',apH);put('#vn2','innerHTML',apH);setV('#rn',st.ap);setV('#rn2',st.ap)}
  put('#vs','textContent',fmtD(P.s)+(st.af?' (AF)':''));
  put('#vx','textContent',st.exag.toFixed(1)+'×');
- put('#vev','innerHTML','EV100 '+st.ev+'<em>'+(st.ev<=8?'실내':st.ev<=11?'흐림':st.ev<=14?'밝음':'쾌청')+'</em>');
- put('#vt','textContent',shutLabel(E.t)+(st.xm==='A'?' (자동)':''));
- put('#vi','textContent','ISO '+Math.round(E.iso)+(st.xm==='A'&&st.autoISO&&E.iso>ISOS[st.iso]*1.02?' (자동↑)':''));
+ put('#vev','innerHTML','EV100 '+st.ev+'<em>'+(st.ev<=8?L('실내','Indoor'):st.ev<=11?L('흐림','Overcast'):st.ev<=14?L('밝음','Bright'):L('쾌청','Sunny'))+'</em>');
+ put('#vt','textContent',shutLabel(E.t)+(st.xm==='A'?L(' (자동)',' (auto)'):''));
+ put('#vi','textContent','ISO '+Math.round(E.iso)+(st.xm==='A'&&st.autoISO&&E.iso>ISOS[st.iso]*1.02?L(' (자동↑)',' (auto↑)'):''));
  put('#vd','textContent',fmtD(st.dist));
- put('#vsw','textContent',st.sway===0?'정지':(st.sway/10).toFixed(1)+' m/s');
+ put('#vsw','textContent',st.sway===0?L('정지','Still'):(st.sway/10).toFixed(1)+' m/s');
  if(st.xm==='A'){setV('#rt',nearestIdx(SHUT,E.t))}
  setV('#ri',(st.xm==='A'&&st.autoISO)?nearestIdx(ISOS,E.iso):st.iso);
  setV('#rd',invLog(st.dist,0.6,25));
@@ -621,33 +637,33 @@ function updateUI(P,E,infos){
  setV('#rf',invLog(P.f,14,400));
  $('#rf').disabled=st.mode==='C';$('#rs').disabled=st.af||st.mode==='C';$('#af').disabled=st.mode==='C';$('#af').checked=st.af;
  $('#rt').disabled=st.xm==='A';$('#ri').disabled=st.xm==='A'&&st.autoISO;$('#aiw').style.display=st.xm==='A'?'flex':'none';
- put('#xhint','innerHTML',st.xm==='A'?'<b>조리개 우선</b>: 조리개를 바꾸면 <b>셔터스피드가 자동</b>으로 바뀌어 밝기가 유지됩니다. 실제 촬영의 Av/A 모드와 같습니다.':'<b>수동</b>: 조리개를 조이면 화면이 어두워집니다. 셔터스피드나 ISO로 직접 밝기를 맞춰 보세요. 노출계가 0에 오면 적정입니다.');
+ put('#xhint','innerHTML',st.xm==='A'?L('<b>조리개 우선</b>: 조리개를 바꾸면 <b>셔터스피드가 자동</b>으로 바뀌어 밝기가 유지됩니다. 실제 촬영의 Av/A 모드와 같습니다.','<b>Aperture priority</b>: change the aperture and the <b>shutter speed follows automatically</b> to keep brightness. Same as Av/A mode on a camera.'):L('<b>수동</b>: 조리개를 조이면 화면이 어두워집니다. 셔터스피드나 ISO로 직접 밝기를 맞춰 보세요. 노출계가 0에 오면 적정입니다.','<b>Manual</b>: stopping down darkens the picture. Balance it with shutter speed or ISO. Meter at 0 = correct exposure.'));
  const lim=1/Math.max(60,P.f*P.c);
- const exi='노출 편차 <b>'+(E.dev>=0?'+':'')+E.dev.toFixed(1)+' 스톱</b> · 셔터 '+shutLabel(E.t)+' · ISO '+Math.round(E.iso)
-  +'<br>'+(Math.abs(E.dev)<0.4?'✔ 적정 노출입니다.':E.dev>0?'프리뷰가 밝습니다. 셔터를 빠르게, ISO를 낮게, 조리개를 조여 보세요.':'프리뷰가 어둡습니다. 셔터를 느리게, ISO를 높게, 조리개를 열어 보세요.')
-  +'<br>손떨림 안전 셔터 ≈ '+shutLabel(lim)+' 보다 빠르게.';put('#exinfo','innerHTML',exi);
- const mh={A:'카메라와 배경은 그대로, <b>인물만 앞뒤로 이동</b>합니다. 인물이 선명 범위(초록)에 들어오면 또렷하고 벗어나면 흐려집니다. <b>심도 자체</b>를 배우기 좋습니다.',
-  B:'인물은 그대로, <b>카메라가 이동</b>합니다. 가까워질수록 배율이 커져 심도가 얕아지고, 배경도 함께 달라집니다.',
-  C:'카메라가 이동하되 <b>초점거리를 자동으로 바꿔 피사체(인물)의 크기를 일정하게</b> 유지합니다. 멀어질수록 망원이 되어 배경이 크게 압축되고 더 흐려집니다.'};
+ const exi=L('노출 편차 <b>','Exposure error <b>')+(E.dev>=0?'+':'')+E.dev.toFixed(1)+L(' 스톱</b> · 셔터 ',' stops</b> · Shutter ')+shutLabel(E.t)+' · ISO '+Math.round(E.iso)
+  +'<br>'+(Math.abs(E.dev)<0.4?L('✔ 적정 노출입니다.','✔ Exposure is correct.'):E.dev>0?L('프리뷰가 밝습니다. 셔터를 빠르게, ISO를 낮게, 조리개를 조여 보세요.','Too bright. Try a faster shutter, lower ISO or a smaller aperture.'):L('프리뷰가 어둡습니다. 셔터를 느리게, ISO를 높게, 조리개를 열어 보세요.','Too dark. Try a slower shutter, higher ISO or a wider aperture.'))
+  +L('<br>손떨림 안전 셔터 ≈ ','<br>Safe handheld shutter: faster than ≈ ')+shutLabel(lim)+L(' 보다 빠르게.','.');put('#exinfo','innerHTML',exi);
+ const mh={A:L('카메라와 배경은 그대로, <b>인물만 앞뒤로 이동</b>합니다. 인물이 선명 범위(초록)에 들어오면 또렷하고 벗어나면 흐려집니다. <b>피사계심도 자체</b>를 배우기 좋습니다.','Camera and background stay put; <b>only the person moves</b>. Sharp inside the green focus range, blurred outside. Good for learning <b>depth of field itself</b>.'),
+  B:L('인물은 그대로, <b>카메라가 이동</b>합니다. 가까워질수록 배율이 커져 피사계심도가 얕아지고, 배경도 함께 달라집니다.','The person stays; <b>the camera moves</b>. Closer means higher magnification, shallower depth of field, and a changing background.'),
+  C:L('카메라가 이동하되 <b>초점거리를 자동으로 바꿔 피사체(인물)의 크기를 일정하게</b> 유지합니다. 멀어질수록 망원이 되어 배경이 크게 압축되고 더 흐려집니다.','The camera moves while <b>focal length adjusts to keep the person the same size</b>. Farther back means longer lens, a more compressed and blurrier background.')};
  put('#mhint','innerHTML',mh[st.mode]);
- {const t=st.mode==='A'?'카메라 ↔ 인물 거리 (인물 이동) ':'카메라 ↔ 인물 거리 (카메라 이동) ';if(_cache.dlab!==t){_cache.dlab=t;$('#dlab').firstChild.textContent=t}}
- $('#walk').classList.toggle('ac',st.walk);put('#walk','textContent',st.walk?'■ 걷기 멈춤':'▶ 앞뒤로 걷기');
+ {const t=st.mode==='A'?L('카메라 ↔ 인물 거리 (인물 이동) ','Camera ↔ person (person moves) '):L('카메라 ↔ 인물 거리 (카메라 이동) ','Camera ↔ person (camera moves) ');if(_cache.dlab!==t){_cache.dlab=t;$('#dlab').firstChild.textContent=t}}
+ $('#walk').classList.toggle('ac',st.walk);put('#walk','textContent',st.walk?L('■ 걷기 멈춤','■ Stop walking'):L('▶ 앞뒤로 걷기','▶ Walk back and forth'));
  // 수치
  const tot=P.far-P.near;const ratio=tot/P.s;
- const feel=!isFinite(P.far)?'무한대까지 (팬포커스)':ratio<0.05?'매우 얕음':ratio<0.15?'얕음':ratio<0.5?'보통':'깊음';
- const m=P.m,ms=m>=0.5?m.toFixed(2)+'배':'1 : '+(1/m).toFixed(m>0.02?1:0);
- const kv=[['35mm 환산 초점거리',Math.round(P.f*P.c)+'mm'],['환산 조리개 (심도 기준)','ƒ/'+(P.N*P.c).toFixed(1)],['촬영 배율',ms],['수평 화각',P.fovH.toFixed(1)+'°'],
-  ['화면에 담기는 가로 폭 (초점면)',fmtD(P.sceneW)],['선명 범위 (앞)',fmtD(P.near)],['선명 범위 (뒤)',isFinite(P.far)?fmtD(P.far):'∞'],['심도 (선명 구간 길이)',isFinite(P.far)?fmtD(tot):'∞'],['심도 느낌',feel],['과초점거리',fmtD(P.H)],
-  ['셔터스피드',shutLabel(E.t)],['ISO',String(Math.round(E.iso))]];
+ const feel=!isFinite(P.far)?L('무한대까지 (팬포커스)','To infinity (pan focus)'):ratio<0.05?L('매우 얕음','Very shallow'):ratio<0.15?L('얕음','Shallow'):ratio<0.5?L('보통','Medium'):L('깊음','Deep');
+ const m=P.m,ms=m>=0.5?m.toFixed(2)+L('배','×'):'1 : '+(1/m).toFixed(m>0.02?1:0);
+ const kv=[[L('35mm 환산 초점거리','35mm equiv. focal length'),Math.round(P.f*P.c)+'mm'],[L('환산 조리개 (피사계심도 기준)','Equiv. aperture (for DoF)'),'ƒ/'+(P.N*P.c).toFixed(1)],[L('촬영 배율','Magnification'),ms],[L('수평 화각','Horizontal angle of view'),P.fovH.toFixed(1)+'°'],
+  [L('화면에 담기는 가로 폭 (초점면)','Frame width at focus'),fmtD(P.sceneW)],[L('선명 범위 (앞)','Near limit'),fmtD(P.near)],[L('선명 범위 (뒤)','Far limit'),isFinite(P.far)?fmtD(P.far):'∞'],[L('피사계심도 (선명 구간 길이)','Depth of field'),isFinite(P.far)?fmtD(tot):'∞'],[L('피사계심도 느낌','DoF feel'),feel],[L('과초점거리','Hyperfocal distance'),fmtD(P.H)],
+  [L('셔터스피드','Shutter speed'),shutLabel(E.t)],['ISO',String(Math.round(E.iso))]];
  put('#grid','innerHTML',kv.map((x,i)=>'<div class="kv'+(i===5||i===6||i===7?' g':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join(''));
  // 해설
  const per=infos.find(i=>i.key==='person');const pr=per?P.coc(per.d)/P.cL:0;
  const ex=[];
- ex.push('<b>조리개</b> ƒ/'+APS[st.ap]+(APS[st.ap]<=2.8?' — 활짝 열려 심도가 얕고 빛이 많이 들어옵니다.':APS[st.ap]>=8?' — 많이 조여 심도가 깊고 빛이 적게 들어옵니다.':' — 중간 정도입니다.'));
- ex.push('<b>배율</b> '+ms+' — 초점거리가 길거나 피사체가 가까울수록 배율이 커지고 심도가 얕아집니다.');
- if(st.c!==1)ex.push('<b>센서</b> ×'+st.c+' 크롭 — 같은 화각을 만들려면 더 짧은 렌즈를 써서 심도가 풀프레임 ƒ/'+(P.N*P.c).toFixed(1)+' 정도로 깊어집니다.');
- if(per)ex.push('<b>인물</b> '+fmtD(per.d)+(pr<=1.05?' — 선명 범위('+fmtD(P.near)+'~'+(isFinite(P.far)?fmtD(P.far):'∞')+') 안이라 초점이 맞습니다.':' — 선명 범위('+fmtD(P.near)+'~'+(isFinite(P.far)?fmtD(P.far):'∞')+') 밖이라 흐려집니다 (허용 흐림의 약 '+pr.toFixed(1)+'배).'));
- ex.push('<b>노출</b> 조리개를 한 스톱 조이면 빛이 절반 → 셔터를 2배 느리게 하거나 ISO를 2배 올려야 같은 밝기입니다.');
+ ex.push(L('<b>조리개</b> ƒ/','<b>Aperture</b> ƒ/')+APS[st.ap]+(APS[st.ap]<=2.8?L(' — 활짝 열려 피사계심도가 얕고 빛이 많이 들어옵니다.',' — wide open: shallow depth of field, lots of light.'):APS[st.ap]>=8?L(' — 많이 조여 피사계심도가 깊고 빛이 적게 들어옵니다.',' — stopped down: deep depth of field, less light.'):L(' — 중간 정도입니다.',' — in the middle.')));
+ ex.push(L('<b>배율</b> ','<b>Magnification</b> ')+ms+L(' — 초점거리가 길거나 피사체가 가까울수록 배율이 커지고 피사계심도가 얕아집니다.',' — longer lens or closer subject means more magnification and shallower depth of field.'));
+ if(st.c!==1)ex.push(L('<b>센서</b> ×','<b>Sensor</b> ×')+st.c+L(' 크롭 — 같은 화각을 만들려면 더 짧은 렌즈를 써서 피사계심도가 풀프레임 ƒ/',' crop — matching the view needs a shorter lens, so depth of field deepens to about full-frame ƒ/')+(P.N*P.c).toFixed(1)+L(' 정도로 깊어집니다.','.'));
+ if(per)ex.push(L('<b>인물</b> ','<b>Person</b> ')+fmtD(per.d)+(pr<=1.05?L(' — 선명 범위(',' — focus range (')+fmtD(P.near)+'~'+(isFinite(P.far)?fmtD(P.far):'∞')+L(') 안이라 초점이 맞습니다.','): inside, so in focus.'):L(' — 선명 범위(',' — focus range (')+fmtD(P.near)+'~'+(isFinite(P.far)?fmtD(P.far):'∞')+L(') 밖이라 흐려집니다 (허용 흐림의 약 ','): outside, so blurred (about ')+pr.toFixed(1)+L('배).','× the acceptable blur).')));
+ ex.push(L('<b>노출</b> 조리개를 한 스톱 조이면 빛이 절반 → 셔터를 2배 느리게 하거나 ISO를 2배 올려야 같은 밝기입니다.','<b>Exposure</b> Closing one stop halves the light → double the shutter time or the ISO to keep brightness.'));
  put('#expl','innerHTML',ex.map(x=>'<li>'+x+'</li>').join(''));
  const now=performance.now();if((st.walk||st.sway>0)&&now-lastDia<100){diaPending=true}else{drawDia(P,E);lastDia=now;diaPending=false}
 }
@@ -657,14 +673,14 @@ const dia={items:[],geo:null};
 function drawDia(P,E){
  const cv=$('#dcv'),wc=Math.max(280,cv.parentElement.clientWidth-24);
  const items=[];
- for(const k of ['person','flower','chart','tree1','tree2','building']){const o=OBJS[k];const z=k==='person'?P.pz:o.z;const d=z-P.cam;if(d>=0.4)items.push({key:k,name:o.name,icon:o.icon,d});}
- items.push({key:'mtn',name:'원경(산)',icon:'⛰️',d:Infinity});
+ for(const k of ['person','flower','chart','tree1','tree2','building']){const o=OBJS[k];const z=k==='person'?P.pz:o.z;const d=z-P.cam;if(d>=0.4)items.push({key:k,name:L(o.name,o.nameEn),icon:o.icon,d});}
+ items.push({key:'mtn',name:L('원경(산)','Mountains'),icon:'⛰️',d:Infinity});
  const padL=46,padR=84,aL=padL,aR=wc-padR,dmin=0.4,dmax=45;
  const xOf=d=>!isFinite(d)?aR+46:aL+(aR-aL)*Math.log(clamp(d,dmin,dmax)/dmin)/Math.log(dmax/dmin);
  const dOf=x=>dmin*Math.pow(dmax/dmin,clamp((x-aL)/(aR-aL),0,1));
  items.forEach(i=>i.x=xOf(i.d));
  const sorted=items.slice().sort((a,b)=>a.x-b.x);const lastX=[];
- sorted.forEach(it=>{let l=0;while(lastX[l]!==undefined&&lastX[l]>it.x-64)l++;it.lane=l;lastX[l]=it.x});
+ sorted.forEach(it=>{let l=0;while(lastX[l]!==undefined&&lastX[l]>it.x-(LANG==='en'?74:64))l++;it.lane=l;lastX[l]=it.x});
  const lanes=lastX.length;const topY=40,botY=146,axY=162,laneY0=232,laneH=88;
  const hgt=laneY0+lanes*laneH-22;
  cv.width=Math.round(wc*dpr);cv.height=Math.round(hgt*dpr);cv.style.width=wc+'px';cv.style.height=hgt+'px';
@@ -676,8 +692,8 @@ function drawDia(P,E){
  c.fillStyle='rgba(70,210,122,.13)';c.fillRect(xn,topY-6,xf-xn,axY-topY+6);
  // 허용 한계선
  const yl=gy(1);c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(aL,yl);c.lineTo(aR+46,yl);c.stroke();c.setLineDash([]);
- c.fillStyle='#9fb0cc';c.textAlign='left';c.fillText('허용 흐림 한계 (이 선 아래 = 선명)',aL+4,yl-5);
- c.fillStyle='#7d8aa3';c.fillText('흐림 정도 ↑',4,topY-8);
+ c.fillStyle='#9fb0cc';c.textAlign='left';c.fillText(L('허용 흐림 한계 (이 선 아래 = 선명)','Acceptable blur limit (below = sharp)'),aL+4,yl-5);
+ c.fillStyle='#7d8aa3';c.fillText(L('흐림 정도 ↑','Blur ↑'),4,topY-8);
  // 곡선
  c.beginPath();c.moveTo(aL,axY);
  const pts=[];for(let x=aL;x<=aR;x+=2){const d=dOf(x);pts.push([x,gy(P.coc(d)/P.cL)])}
@@ -692,16 +708,16 @@ function drawDia(P,E){
  [0.5,1,2,3,5,10,20,40].forEach(d=>{const x=xOf(d);c.strokeStyle='#aab6cc';c.beginPath();c.moveTo(x,axY);c.lineTo(x,axY+6);c.stroke();c.fillText(d<1?'50cm':d+'m',x,axY+19)});
  c.fillText('∞',aR+46,axY+19);
  c.font='700 12px system-ui,sans-serif';c.fillStyle='#6dffa4';
- c.textAlign='right';c.fillText('앞 '+fmtD(P.near),clamp(xn,60,wc),axY+36);
- c.textAlign='left';c.fillText('뒤 '+(isFinite(P.far)?fmtD(P.far):'∞'),clamp(xf,0,wc-60)+(xf-xn<70?2:4),axY+36);
+ c.textAlign='right';c.fillText(L('앞 ','Near ')+fmtD(P.near),clamp(xn,60,wc),axY+36);
+ c.textAlign='left';c.fillText(L('뒤 ','Far ')+(isFinite(P.far)?fmtD(P.far):'∞'),clamp(xf,0,wc-60)+(xf-xn<70?2:4),axY+36);
  // 카메라
  c.font='24px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';c.textAlign='center';c.fillText('📷',aL-22,axY+7);
  // 초점 핀
  const xs=xOf(P.s);c.strokeStyle='#ffcf4a';c.lineWidth=2;c.setLineDash([5,3]);c.beginPath();c.moveTo(xs,22);c.lineTo(xs,axY);c.stroke();c.setLineDash([]);
- const isH=!st.af&&Math.abs(P.s-P.H)/P.H<0.03;const pinT=(isH?'과초점 ':'초점 ')+fmtD(P.s);c.font='700 12px system-ui,sans-serif';const pw=Math.max(60,c.measureText(pinT).width+18);
+ const isH=!st.af&&Math.abs(P.s-P.H)/P.H<0.03;const pinT=(isH?L('과초점 ','Hyperfocal '):L('초점 ','Focus '))+fmtD(P.s);c.font='700 12px system-ui,sans-serif';const pw=Math.max(60,c.measureText(pinT).width+18);
  c.fillStyle=isH?'#6dffa4':'#ffcf4a';c.beginPath();c.roundRect?c.roundRect(xs-pw/2,4,pw,20,10):c.rect(xs-pw/2,4,pw,20);c.fill();
  c.fillStyle='#201800';c.textAlign='center';c.fillText(pinT,xs,18);
- if(!isH&&P.H<=dmax){const xh=xOf(P.H);c.strokeStyle='rgba(109,255,164,.7)';c.lineWidth=1.5;c.beginPath();c.moveTo(xh,axY-10);c.lineTo(xh,axY+2);c.stroke();c.fillStyle='#6dffa4';c.font='700 10px system-ui,sans-serif';c.fillText('과초점 '+fmtD(P.H),xh,axY-14);}
+ if(!isH&&P.H<=dmax){const xh=xOf(P.H);c.strokeStyle='rgba(109,255,164,.7)';c.lineWidth=1.5;c.beginPath();c.moveTo(xh,axY-10);c.lineTo(xh,axY+2);c.stroke();c.fillStyle='#6dffa4';c.font='700 10px system-ui,sans-serif';c.fillText(L('과초점 ','Hyperfocal ')+fmtD(P.H),xh,axY-14);}
  // 물체
  const geo=[];
  for(const it of items){const sharp=P.coc(it.d)/P.cL<=1.05;const col=sharp?'#46d27a':'#ff7a59';
@@ -713,16 +729,16 @@ function drawDia(P,E){
   c.fillStyle='#222b3b';c.beginPath();c.arc(it.x,cy,isP?30:27,0,6.2832);c.fill();c.strokeStyle=col;c.lineWidth=isP?4:3;c.stroke();
   c.font=(isP?'34px':'30px')+' system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(it.icon,it.x,cy+2);c.textBaseline='alphabetic';
   c.font='700 13px system-ui,sans-serif';c.fillStyle='#fff';c.fillText(it.name,it.x,cy+46);
-  c.font='12px system-ui,sans-serif';c.fillStyle=col;c.fillText(fmtD(it.d)+' '+(sharp?'선명':'흐림'),it.x,cy+61);
-  if(isP){c.fillStyle='#ffcf4a';c.font='700 11px system-ui,sans-serif';c.fillText('◀ 드래그 ▶',it.x,cy-36);}
+  c.font='12px system-ui,sans-serif';c.fillStyle=col;c.fillText(fmtD(it.d)+' '+(sharp?L('선명','sharp'):L('흐림','blur')),it.x,cy+61);
+  if(isP){c.fillStyle='#ffcf4a';c.font='700 11px system-ui,sans-serif';c.fillText(L('◀ 드래그 ▶','◀ drag ▶'),it.x,cy-36);}
   geo.push({key:it.key,x:it.x,y:cy,r:isP?30:27});}
  dia.geo={items:geo,aL,aR,axY,dOf,xs,wc,topY};
  // 문장
  const per=items.find(i=>i.key==='person');
  const ln=[];
- if(per){const ok=P.coc(per.d)/P.cL<=1.05;ln.push('<b>인물 '+fmtD(per.d)+'</b>: 선명 범위('+fmtD(P.near)+' ~ '+(isFinite(P.far)?fmtD(P.far):'∞')+') '+(ok?'안 → <span style="color:#6dffa4">초점 맞음</span>':'밖 → <span style="color:#ffb199">흐려짐</span>'));}
- ln.push('<span style="color:#6dffa4">초록 막대</span> = 선명한 거리 구간 · <span style="color:#ffcf4a">노랑 핀</span> = 초점 위치(드래그 가능) · 주황 곡선 = 거리별 흐림 정도');
- ln.push('아이콘 테두리: 초록 = 선명, 주황 = 흐림. 🧑 인물 아이콘을 좌우로 끌면 거리가 바뀝니다.');
+ if(per){const ok=P.coc(per.d)/P.cL<=1.05;ln.push(L('<b>인물 ','<b>Person ')+fmtD(per.d)+L('</b>: 선명 범위(','</b>: focus range (')+fmtD(P.near)+' ~ '+(isFinite(P.far)?fmtD(P.far):'∞')+') '+(ok?L('안 → <span style="color:#6dffa4">초점 맞음</span>','inside → <span style="color:#6dffa4">in focus</span>'):L('밖 → <span style="color:#ffb199">흐려짐</span>','outside → <span style="color:#ffb199">blurred</span>')));}
+ ln.push(L('<span style="color:#6dffa4">초록 막대</span> = 선명한 거리 구간 · <span style="color:#ffcf4a">노랑 핀</span> = 초점 위치(드래그 가능) · 주황 곡선 = 거리별 흐림 정도','<span style="color:#6dffa4">Green bar</span> = sharp range · <span style="color:#ffcf4a">Yellow pin</span> = focus point (draggable) · Orange curve = blur by distance'));
+ ln.push(L('아이콘 테두리: 초록 = 선명, 주황 = 흐림. 🧑 인물 아이콘을 좌우로 끌면 거리가 바뀝니다.','Icon outline: green = sharp, orange = blurred. Drag the 🧑 person left or right to change distance.'));
  $('#dnote').innerHTML=ln.map(x=>'<li>'+x+'</li>').join('');
 }
 (function(){
@@ -733,7 +749,7 @@ function drawDia(P,E){
   if(p&&Math.hypot(x-p.x,y-p.y)<p.r+6){drag='p'}else if(y<g.axY+4&&x>=g.aL-10){drag='f';setFocusFromX(x)}
   if(drag){cv.setPointerCapture(e.pointerId);e.preventDefault()}});
  cv.addEventListener('pointermove',e=>{if(!drag)return;const [x]=pos(e);const g=dia.geo;
-  if(drag==='p'){setDist(g.dOf(x))}else setFocusFromX(x);e.preventDefault()});
+  if(drag==='p'){home=null;setDist(g.dOf(x))}else setFocusFromX(x);e.preventDefault()});
  const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
  function setFocusFromX(x){st.af=false;st.s=clamp(dia.geo.dOf(x),0.3,60);dirty=true}
 })();
@@ -754,7 +770,7 @@ $('#rev').oninput=e=>{st.ev=+e.target.value;dirty=true};$('#rev').value=st.ev;
 $('#rt').oninput=e=>{st.shut=+e.target.value;dirty=true};$('#rt').value=st.shut;
 $('#ri').oninput=e=>{let v=+e.target.value;if(st.xm==='A'&&st.autoISO&&v<1){v=1;e.target.value=1}st.iso=v;dirty=true};$('#ri').value=st.iso;
 $('#ai').onchange=e=>{if(!e.target.checked&&st.xm==='A'&&lastE)st.iso=nearestIdx(ISOS,lastE.iso);st.autoISO=e.target.checked;if(st.autoISO&&st.xm==='A'&&st.iso<1){st.iso=1;$('#ri').value=1}dirty=true};
-$('#rd').oninput=e=>{setDist(mapLog(+e.target.value,0.6,25))};
+$('#rd').oninput=e=>{home=null;setDist(mapLog(+e.target.value,0.6,25))};
 $('#rsw').oninput=e=>{st.sway=+e.target.value;dirty=true};
 $('#lab').onchange=e=>{st.labels=e.target.checked;dirty=true};
 $('#rul').onchange=e=>{st.ruler=e.target.checked;dirty=true};
@@ -768,8 +784,9 @@ document.querySelectorAll('#xm button').forEach(b=>b.onclick=()=>{const x=b.data
 document.querySelectorAll('#sm button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
  if(m==='C'&&st.mode!=='C'){st.fRef=lastP?lastP.f:st.f;st.dRef=st.dist;st.af=true}
  if(st.mode==='C'&&m!=='C'&&lastP){st.f=Math.round(lastP.f)}
- st.mode=m;document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y===b));setDist(st.dist)});
+ st.mode=m;st.camZ=0;st.pzW=PZ0;home=null;document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y===b));setDist(st.dist)});
 function preset(p){
+ if(home)st.mode=home.mode;st.camX=0;st.camZ=0;st.pzW=PZ0;home=null;keys.clear();
  st.mode=st.mode==='C'?'A':st.mode;document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y.dataset.m===st.mode));
  st.xm='A';document.querySelectorAll('#xm button').forEach(y=>y.classList.toggle('on',y.dataset.x==='A'));
  st.af=true;st.camH=1.6;
@@ -787,11 +804,15 @@ function showPresetHint(){
  const el=$('#phint');if(!st.preset){el.style.display='none';return}
  const P=calc(),far=isFinite(P.far)?fmtD(P.far):'∞',rng=fmtD(P.near)+' ~ '+far,dep=isFinite(P.far)?fmtD(P.far-P.near):'∞';
  const T={
-  portrait:'<b>인물 · 얕은 심도</b> — 85mm ƒ/1.8로 3m 인물에 초점. 선명 범위가 '+rng+'(약 '+dep+')뿐이라 배경이 크게 녹아내립니다(아웃포커스).',
-  landscape:'<b>풍경 · 과초점 거리</b> — AF를 끄고 인물(6m)이 아닌 <b>과초점 거리 '+fmtD(P.H)+'</b>에 초점을 맞췄습니다. 그 절반인 '+fmtD(P.near)+'부터 <b>∞까지</b> 모두 선명합니다. 공식: H = f²/(N·c) + f',
-  tele:'<b>망원 압축</b> — 200mm로 8m 인물을 찍으면 뒤 배경이 크게 당겨져 인물 바로 뒤에 붙어 보입니다. 같은 인물 크기라도 광각보다 배경이 좁고 크게 흐려집니다.',
-  macro:'<b>근접 · 얕은 심도</b> — 1.2m에서 100mm로 얼굴을 크게 잡았습니다(카메라 눈높이 '+st.camH.toFixed(2)+'m). 가까울수록 배율이 커져 선명 범위가 '+dep+'로 아주 얕아집니다.'};
- el.innerHTML=T[st.preset]+'<br><span style="color:var(--mut)">설정을 바꾸면 이 설명은 사라집니다.</span>';el.style.display='block';
+  portrait:L('<b>인물 · 얕은 피사계심도</b> — 85mm ƒ/1.8로 3m 인물에 초점. 선명 범위가 '+rng+'(약 '+dep+')뿐이라 배경이 크게 녹아내립니다(아웃포커스).',
+    '<b>Portrait · shallow depth of field</b> — 85mm ƒ/1.8 focused on a person at 3m. Only '+rng+' (about '+dep+') is sharp, so the background melts away.'),
+  landscape:L('<b>풍경 · 과초점 거리</b> — AF를 끄고 인물(6m)이 아닌 <b>과초점 거리 '+fmtD(P.H)+'</b>에 초점을 맞췄습니다. 그 절반인 '+fmtD(P.near)+'부터 <b>∞까지</b> 모두 선명합니다. 공식: H = f²/(N·c) + f',
+    '<b>Landscape · hyperfocal distance</b> — AF is off and focus is at the <b>hyperfocal distance '+fmtD(P.H)+'</b>, not on the person (6m). Everything from half of it, '+fmtD(P.near)+', <b>to ∞</b> is sharp. H = f²/(N·c) + f'),
+  tele:L('<b>망원 압축</b> — 200mm로 8m 인물을 찍으면 뒤 배경이 크게 당겨져 인물 바로 뒤에 붙어 보입니다. 같은 인물 크기라도 광각보다 배경이 좁고 크게 흐려집니다.',
+    '<b>Telephoto compression</b> — at 200mm with the person at 8m, the background looks pulled in right behind them. For the same subject size it is narrower and blurrier than with a wide lens.'),
+  macro:L('<b>근접 · 얕은 피사계심도</b> — 1.2m에서 100mm로 얼굴을 크게 잡았습니다(카메라 눈높이 '+st.camH.toFixed(2)+'m). 가까울수록 배율이 커져 선명 범위가 '+dep+'로 아주 얕아집니다.',
+    '<b>Close-up · shallow depth of field</b> — 100mm from 1.2m fills the frame with the face (camera height '+st.camH.toFixed(2)+'m). Closer means more magnification, so only '+dep+' is sharp.')};
+ el.innerHTML=T[st.preset]+'<br><span style="color:var(--mut)">'+L('설정을 바꾸면 이 설명은 사라집니다.','This note disappears when you change a setting.')+'</span>';el.style.display='block';
 }
 function clearPreset(){if(!st.preset)return;st.preset=null;$('#phint').style.display='none';document.querySelectorAll('#presets .chip').forEach(b=>b.classList.remove('on'))}
 document.addEventListener('input',e=>{if(e.isTrusted)clearPreset()},true);
@@ -803,7 +824,7 @@ function syncControls(){
  document.querySelectorAll('#xm button').forEach(y=>y.classList.toggle('on',y.dataset.x===st.xm));
  document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y.dataset.m===st.mode));
 }
-function resetAll(){Object.assign(st,JSON.parse(JSON.stringify(DEF)));st.preset=null;if($('#phint'))$('#phint').style.display='none';document.querySelectorAll('#presets .chip').forEach(b=>b.classList.remove('on'));walkDir=1;syncControls();dirty=true}
+function resetAll(){Object.assign(st,JSON.parse(JSON.stringify(DEF)));st.preset=null;if($('#phint'))$('#phint').style.display='none';document.querySelectorAll('#presets .chip').forEach(b=>b.classList.remove('on'));walkDir=1;home=null;keys.clear();syncControls();dirty=true}
 $('#rst').onclick=resetAll;
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 {const de=document.documentElement;if(!(de.requestFullscreen||de.webkitRequestFullscreen))$('#fs').style.display='none'}
@@ -814,10 +835,55 @@ let monWin=null,monLast='';
 $('#mon').onclick=()=>{
  if(MON)return;
  const w=window.open('','lensMonitor','width=1280,height=720');
- if(!w){alert('팝업이 차단되었습니다. 브라우저 주소창에서 팝업을 허용한 뒤 다시 눌러 주세요.');return}
+ if(!w){alert(L('팝업이 차단되었습니다. 브라우저 주소창에서 팝업을 허용한 뒤 다시 눌러 주세요.','The pop-up was blocked. Allow pop-ups in the address bar and try again.'));return}
  const html='<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모니터 — 렌즈 시뮬레이터</title><style>'+document.querySelector('style').textContent+'</style></head><body class="mon">'+BODY_HTML+'<scr'+'ipt>window.MON=true;</scr'+'ipt><scr'+'ipt>'+document.getElementById('mainjs').textContent+'</scr'+'ipt></body></html>';
  w.document.open();w.document.write(html);w.document.close();monWin=w;
 };
+
+/* ---------- WASD 이동 (프리뷰 위에 마우스가 있을 때, PC) ---------- */
+const keys=new Set();let hover=false,fast=false,home=null;
+function goHome(){st.camX=0;if(home){st.mode=home.mode;st.dist=home.dist;st.camZ=home.camZ;st.pzW=home.pzW;home=null}syncControls();dirty=true}
+function moveStep(dt){
+ if(!keys.size)return;
+ const k=fast?2.5:1,fw=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0),rt=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0);
+ if(fw){
+  if(st.mode==='A'){st.pzW=st.camZ+st.dist;st.mode='B';syncControls()} /* 인물 위치는 그대로, 카메라가 이동 */
+  setDist(st.dist-fw*clamp(st.dist*0.5,0.4,4)*k*dt)}
+ if(rt){st.camX=clamp(st.camX+rt*0.8*k*dt,-2,2);dirty=true}
+}
+$('#stage').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+$('#stage').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hover=true});
+$('#stage').addEventListener('pointerleave',()=>{hover=false;keys.clear()});
+addEventListener('keydown',e=>{
+ if(MON||!hover||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.code==='KeyR'){e.preventDefault();keys.clear();clearPreset();goHome();return}
+ if(!/^Key[WASD]$/.test(e.code))return;
+ e.preventDefault();fast=e.shiftKey;
+ if(!keys.has(e.code)){keys.add(e.code);if(!home)home={mode:st.mode,dist:st.dist,camZ:st.camZ,pzW:st.pzW};st.walk=false;clearPreset();dirty=true;moveStep(0.05)}
+});
+addEventListener('keyup',e=>{keys.delete(e.code);fast=e.shiftKey});
+addEventListener('blur',()=>keys.clear());
+
+/* ---------- 언어 전환 ---------- */
+function renderSite(){
+ const v=$('#vis'),n=$('#vnote');
+ if(v&&window.__vis){v.textContent=L('👁 방문 ','👁 Visits ')+window.__vis;v.title=L('누적 방문 수','Total visits');v.style.display='inline-block'}
+ if(n&&window.__gc)n.textContent=L(' · 방문 통계는 쿠키 없이 익명으로 집계됩니다',' · Anonymous, cookie-free visit statistics');
+}
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.title=MON?L('모니터 — 렌즈 시뮬레이터','Monitor — Lens Simulator'):L('렌즈·피사계심도·배율·노출 시뮬레이터 V1.7','Lens · Depth of Field · Magnification · Exposure Simulator V1.7');
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el._ko===undefined)el._ko=el.innerHTML;el.innerHTML=LANG==='en'?el.getAttribute('data-en'):el._ko});
+ document.querySelectorAll('[data-en-title]').forEach(el=>{if(el._kot===undefined)el._kot=el.title;el.title=LANG==='en'?el.getAttribute('data-en-title'):el._kot});
+ SENS.forEach((x,i)=>{if(sel.options&&sel.options[i])sel.options[i].textContent=LANG==='en'?x[2]:x[0]});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+ document.querySelectorAll('a.who').forEach(a=>a.title=L('메일 보내기','Send email'));
+ renderSite();
+ if(st.preset)showPresetHint();
+ dirty=true;
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('lenslab_lang',LANG)}catch(e){}applyLang()});
+window.__lang=()=>LANG;
 
 /* ---------- 애니메이션 루프 ---------- */
 let lastT=0,walkDir=1,noiseT=0;
@@ -826,8 +892,10 @@ function tick(ts){
  if(MON){
   const o=window.opener;
   if(!o||o.closed||!o.__st){window.close();return}
+  if(o.__lang&&o.__lang()!==LANG){LANG=o.__lang();applyLang()}
   const j=JSON.stringify(o.__st);if(j!==monLast){monLast=j;Object.assign(st,JSON.parse(j));dirty=true}
  }else{
+  moveStep(dt);
   if(st.walk){const [a,b]=distRange();const lo=Math.max(a,1.2),hi=Math.min(b,10);st.dist+=walkDir*1.2*dt;
    if(st.dist>=hi){st.dist=hi;walkDir=-1}if(st.dist<=lo){st.dist=lo;walkDir=1}dirty=true}
   if(st.sway>0){st.phase+=dt*(st.sway/10)/0.5;dirty=true}
@@ -841,7 +909,7 @@ function tick(ts){
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(resize,120)});
 if(window.ResizeObserver){new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(resize,120)}).observe($('#pre'))}
 if(MON){document.addEventListener('dblclick',()=>{const e=document.documentElement;e.requestFullscreen&&e.requestFullscreen()})}
-resize();requestAnimationFrame(tick);
+applyLang();resize();requestAnimationFrame(tick);
 </script>
 <script id="siteinfo">
 /* ===== 사이트 설정 (V1.4) — 아래 두 값만 채우면 됩니다 ===== */
@@ -851,15 +919,15 @@ const GOATCOUNTER='';     // 예: 'mylens' (https://mylens.goatcounter.com 가�
  if(window.MON)return;
  if(CONTACT_EMAIL){
   document.querySelectorAll('.who').forEach(function(el){
-   var a=document.createElement('a');a.className='who';a.href='mailto:'+CONTACT_EMAIL;a.title='메일 보내기';a.textContent=el.textContent;el.replaceWith(a);
+   var a=document.createElement('a');a.className='who';a.href='mailto:'+CONTACT_EMAIL;a.title=L('메일 보내기','Send email');a.textContent=el.textContent;el.replaceWith(a);
   });
  }
  if(GOATCOUNTER&&/^https?:/.test(location.protocol)){
   var sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
   sc.setAttribute('data-goatcounter','https://'+GOATCOUNTER+'.goatcounter.com/count');document.head.appendChild(sc);
-  var vn=document.getElementById('vnote');if(vn)vn.textContent=' · 방문 통계는 쿠키 없이 익명으로 집계됩니다';
+  window.__gc=true;renderSite();
   var show=function(){fetch('https://'+GOATCOUNTER+'.goatcounter.com/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(j){
-   if(!j||!j.count)return;var v=document.getElementById('vis');v.textContent='👁 방문 '+String(j.count).replace(/\s/g,',');v.style.display='inline-block';}).catch(function(){})};
+   if(!j||!j.count)return;window.__vis=String(j.count).replace(/\s/g,',');renderSite();}).catch(function(){})};
   setTimeout(show,1500);
  }
 })();

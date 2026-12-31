@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>렌즈·피사계심도 시뮬레이터 V2.0 | Empty Garden</title>
+<title>렌즈·피사계심도 시뮬레이터 V2.1 | Empty Garden</title>
 <meta name="description" content="렌즈 초점거리, 조리개, 센서 크기와 촬영 거리를 바꿔 피사계심도와 배경 흐림, 노출을 비교하세요. A/B 비교 PNG 저장과 설정 링크·QR 공유를 지원합니다.">
 <link rel="canonical" href="https://emptygarden.net/lens-dof/">
 <meta name="theme-color" content="#0f1218">
@@ -16,17 +16,17 @@
 <meta property="og:description" content="같은 구도, 다른 조리개. 렌즈와 거리에 따라 어디까지 선명해지는지 직접 비교하고 설정을 공유하세요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://emptygarden.net/lens-dof/lens-dof-v20.png">
+<meta property="og:image" content="https://emptygarden.net/lens-dof/lens-dof-v21.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="렌즈·피사계심도 시뮬레이터의 85mm 조리개별 인물 장면 비교">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lens &amp; Depth of Field · Empty Garden">
 <meta name="twitter:description" content="초점거리와 조리개에 따른 차이를 A/B로 비교하고 촬영 설정을 공유하세요.">
-<meta name="twitter:image" content="https://emptygarden.net/lens-dof/lens-dof-v20.png">
+<meta name="twitter:image" content="https://emptygarden.net/lens-dof/lens-dof-v21.png">
 <meta name="twitter:image:alt" content="85mm portrait comparison at two apertures · Lens Lab">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Lens & Depth of Field Simulator","alternateName":"렌즈·피사계심도 시뮬레이터","url":"https://emptygarden.net/lens-dof/","image":"https://emptygarden.net/lens-dof/lens-dof-v20.png","softwareVersion":"1.9","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser","inLanguage":["ko","en"],"author":{"@type":"Person","name":"Heo, Jeong"},"description":"Compare focal length, depth of field and exposure, download an A/B image, and share settings by link or QR code."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lens & Depth of Field Simulator","alternateName":"렌즈·피사계심도 시뮬레이터","url":"https://emptygarden.net/lens-dof/","image":"https://emptygarden.net/lens-dof/lens-dof-v21.png","softwareVersion":"1.9","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser","inLanguage":["ko","en"],"author":{"@type":"Person","name":"Heo, Jeong"},"description":"Compare focal length, depth of field and exposure, download an A/B image, and share settings by link or QR code."}
 </script>
 
 <style>
@@ -159,7 +159,7 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
 #stage:hover #khint{opacity:.9}
 .mon #khint{display:none}
 @media (pointer:coarse){#khint{display:none}}
-/* V2.0 */
+/* V2.1 */
 h1 .ver{font-size:.8em;font-weight:700;color:var(--ac);white-space:nowrap;margin-left:4px}
 .tools .vl-back{display:none}
 @media (max-height:520px) and (orientation:landscape){.tools .vl-back{display:inline-flex;margin:0;color:var(--mut)}}
@@ -229,18 +229,29 @@ if(location.protocol==='https:' && /^(www\.)?emptygarden\.net$/i.test(location.h
 }
 </script>
 <style>
-#video20[hidden],#transport20[hidden],#guide20[hidden],#variable20[hidden],[data-video-hide][hidden]{display:none!important}
+#video20[hidden],#transport20[hidden],#guide20[hidden],#variable20[hidden],#rackRepeat21[hidden],#rackDuration21[hidden],[data-video-hide][hidden]{display:none!important}
 #vMode{display:flex;gap:5px;margin:8px 0} #video20{padding:12px;margin-bottom:10px;border:1px solid #364252;border-radius:10px;background:#161e29;color:#edf3fa}
 #video20 fieldset{min-width:0;margin:0 0 12px;padding:8px;border:1px solid #475669;border-radius:7px} #video20 legend{padding:0 5px;color:#aee4ff;font-weight:700}
 #video20 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px} #video20 label{display:flex;flex-direction:column;gap:4px;font-size:12px} #video20 select,#video20 input[type=number]{width:100%;min-width:0;padding:5px;border:1px solid #647389;border-radius:4px;background:#0c131e;color:#fff} #video20 p{font-size:12px;line-height:1.5;margin:7px 0 0} #video20 .vcheck{flex-direction:row;align-items:center;margin-top:7px}
 #transport20{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px auto;color:inherit} #transport20 input{flex:1;min-width:72px} #time20{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
 #guide20{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;display:grid;place-items:center} #guide20 i{display:block;box-sizing:border-box;border:1px solid #fff9;box-shadow:0 0 0 150vmax #020609bd} #guide20[data-frame="1"] i{width:100%;height:74.38%} #guide20[data-frame="2"] i{width:31.64%;height:100%} #guide20[data-frame="0"]{display:none!important}
+#previewColumn21{display:contents}
+@media(min-width:861px) and (min-height:521px){
+ body:not(.mon){height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ body:not(.mon)>.app{flex:1 1 0;min-height:0;width:100%;display:grid;grid-template-areas:"left right";grid-template-rows:minmax(0,1fr);align-items:stretch;box-sizing:border-box}
+ body:not(.mon) #previewColumn21,body:not(.mon) #side{display:block;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ #previewColumn21{grid-area:left} #side{grid-area:right}
+ body:not(.mon) #pre{position:sticky;top:0;z-index:22;background:var(--bg);padding-bottom:6px}
+ #previewColumn21>.card,#side>.card{margin-bottom:10px}
+}
+#pre:fullscreen #transport20{position:absolute;bottom:0;left:10px;right:10px;z-index:25;background:#131922ed;padding:5px;border-radius:6px}
+#transport20 button:focus-visible,#walk:focus-visible{outline:2px solid #aee4ff;outline-offset:2px}
 </style></head>
 <body>
-<header><div class="brand"><div class="eyebrow"><a class="vl-back" href="https://emptygarden.net/" title="Empty Garden Video Lab 표지로" data-en-title="Empty Garden Video Lab home">← Video Lab</a> LENS LAB</div><h1 data-en="📷 Lens · Depth of Field · Magnification · Exposure Simulator <span class='ver'>V2.0</span>">📷 렌즈 · 피사계심도 · 배율 · 노출 시뮬레이터 <span class="ver">V2.0</span></h1></div><div class="hr"><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span id="vis"></span><small>V2.0 · Developed &amp; published by <span class="who">Heo, Jeong</span></small></div></header>
+<header><div class="brand"><div class="eyebrow"><a class="vl-back" href="https://emptygarden.net/" title="Empty Garden Video Lab 표지로" data-en-title="Empty Garden Video Lab home">← Video Lab</a> LENS LAB</div><h1 data-en="📷 Lens · Depth of Field · Magnification · Exposure Simulator <span class='ver'>V2.1</span>">📷 렌즈 · 피사계심도 · 배율 · 노출 시뮬레이터 <span class="ver">V2.1</span></h1></div><div class="hr"><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span id="vis"></span><small>V2.1 · Developed &amp; published by <span class="who">Heo, Jeong</span></small></div></header>
 <div class="app">
 
-<section id="pre">
+<div id="previewColumn21"><section id="pre">
  <div id="stageBox"><div id="stage">
   <div id="scene"></div><div id="guide20" hidden aria-hidden="true"><i></i></div>
   <canvas id="noise" width="480" height="270"></canvas>
@@ -252,9 +263,9 @@ if(location.protocol==='https:' && /^(www\.)?emptygarden\.net$/i.test(location.h
    <div id="meter"><div class="bar"></div><div class="tick" style="left:0"></div><div class="tick" style="left:50%"></div><div class="tick" style="right:0"></div><div class="pt" id="mpt"></div><span class="lb" style="left:0">−3</span><span class="lb" style="left:calc(50% - 3px)">0</span><span class="lb" style="right:0">+3</span></div>
   </div>
  </div></div>
- <div id="transport20" hidden><button class="chip" id="play20" type="button">▶ 재생</button><button class="chip" id="rewind20" type="button" data-en="↺ Start">↺ 처음</button><input id="seek20" type="range" min="0" max="4" step="0.001" value="0" aria-label="영상 재생 위치 / Video playhead"><output id="time20"></output></div>
+ <div id="transport20" role="group" aria-label="랙 포커스 타임라인 / Rack focus timeline" hidden><button class="chip" id="play20" type="button">▶ 재생</button><button class="chip" id="rewind20" type="button" data-en="↺ Start">↺ 처음</button><input id="seek20" type="range" min="0" max="4" step="0.001" value="0" aria-label="영상 재생 위치 / Video playhead"><output id="time20"></output></div>
  <button id="gear" title="조절 메뉴 열기/닫기" data-en-title="Show or hide controls">⚙</button>
-</section>
+</section></div>
 
 <div id="side">
 <section id="ab" class="card">
@@ -267,8 +278,8 @@ if(location.protocol==='https:' && /^(www\.)?emptygarden\.net$/i.test(location.h
  <div class="newTools"><button id="shareScene" class="chip" type="button" data-en="Share link &amp; QR">설정 공유 · QR</button><button id="pngTop" class="chip exportAB" type="button" data-en="Save A/B PNG">A/B PNG 저장</button></div>
 <div id="vMode" role="group" aria-label="촬영 모드 / Shooting mode"><button class="chip on" id="photo20" type="button" aria-pressed="true">PHOTO</button><button class="chip" id="videoBtn20" type="button" aria-pressed="false">VIDEO</button></div>
 <div id="video20" hidden><fieldset><legend data-en="Frame · exposure">프레임 · 노출</legend><div class="vgrid"><label><span data-en="Frame rate">프레임레이트</span><select id="fps20"><option value="0">23.976p</option><option value="1">24p</option><option value="2">25p</option><option value="3">29.97p</option><option value="4">30p</option><option value="5">50p</option><option value="6">59.94p</option><option value="7">60p</option><option value="8">120p</option></select></label><label><span data-en="Shutter angle">셔터 앵글</span><select id="angle20"><option value="0">45°</option><option value="1">90°</option><option value="2">180°</option><option value="3">270°</option><option value="4">360°</option></select></label><label><span data-en="Frame guide">프레임 가이드</span><select id="frame20"><option value="0">16:9</option><option value="1">2.39:1</option><option value="2">9:16</option></select></label><label><span data-en="ND filter">ND 필터</span><select id="nd20"><option value="0">Clear</option><option value="1">0.3</option><option value="2">0.6</option><option value="3">0.9</option><option value="4">1.2</option><option value="5">1.5</option><option value="6">1.8</option><option value="7">2.1</option><option value="8">2.4</option><option value="9">Variable</option></select></label><label id="variable20" hidden><span data-en="Variable ND (stops)">가변 ND (스톱)</span><input id="ndv20" type="number" min="0" max="8" step="0.1" value="2"></label></div><p id="exp20"></p><p data-en="Set ISO and scene EV in Exposure. Frame guides do not change the lens or the PNG crop.">ISO와 장면 EV는 노출 탭에서 조절합니다. 프레임 가이드는 렌즈나 PNG 크롭을 바꾸지 않습니다.</p></fieldset>
-<fieldset><legend data-en="Motion · focus">움직임 · 초점</legend><div class="vgrid"><label><span data-en="Demo">시연 종류</span><select id="kind20"><option value="0" data-en="Motion blur">모션 블러</option><option value="1" data-en="Rack focus">랙 포커스</option></select></label><label><span data-en="Duration (seconds)">길이 (초)</span><input id="dur20" type="number" min="1" max="20" step="0.1" value="4"></label></div>
-<div id="rack20" hidden><div class="vgrid" style="margin-top:8px"><label><span data-en="Rack focus preset">랙 포커스 프리셋</span><select id="preset20"><option value="0" data-en="Custom">직접 설정</option><option value="1" data-en="Flower → Person">꽃 → 인물</option><option value="2" data-en="Person → Building">인물 → 건물</option><option value="3" data-en="Flower → Person → Building">꽃 → 인물 → 건물</option></select></label><label><span data-en="Start">시작</span><select id="start20"><option value="0" data-en="Flower">꽃</option><option value="1" data-en="Person">인물</option><option value="2" data-en="Building">건물</option></select></label><label><span data-en="Via">경유</span><select id="mid20"><option value="0" data-en="Flower">꽃</option><option value="1" data-en="Person">인물</option><option value="2" data-en="Building">건물</option><option value="3" data-en="None">없음</option></select></label><label><span data-en="End">종료</span><select id="end20"><option value="0" data-en="Flower">꽃</option><option value="1" data-en="Person">인물</option><option value="2" data-en="Building">건물</option></select></label><label><span data-en="Easing">가감속</span><select id="ease20"><option value="0" data-en="Linear">일정</option><option value="1" data-en="Ease in/out">부드럽게</option></select></label></div><p id="focus20"></p></div><label class="vcheck"><input id="loop20" type="checkbox"><span data-en="Repeat">반복</span></label><p id="demo20"></p></fieldset></div>
+<fieldset><legend data-en="Motion · focus">움직임 · 초점</legend><div class="vgrid"><label><span data-en="Demo">시연 종류</span><select id="kind20"><option value="0" data-en="Motion blur">모션 블러</option><option value="1" data-en="Rack focus">랙 포커스</option></select></label><label id="rackDuration21"><span data-en="Duration (seconds)">길이 (초)</span><input id="dur20" type="number" min="1" max="20" step="0.1" value="4"></label></div>
+<div id="rack20" hidden><div class="vgrid" style="margin-top:8px"><label><span data-en="Rack focus preset">랙 포커스 프리셋</span><select id="preset20"><option value="0" data-en="Custom">직접 설정</option><option value="1" data-en="Flower → Person">꽃 → 인물</option><option value="2" data-en="Person → Building">인물 → 건물</option><option value="3" data-en="Flower → Person → Building">꽃 → 인물 → 건물</option></select></label><label><span data-en="Start">시작</span><select id="start20"><option value="0" data-en="Flower">꽃</option><option value="1" data-en="Person">인물</option><option value="2" data-en="Building">건물</option></select></label><label><span data-en="Via">경유</span><select id="mid20"><option value="0" data-en="Flower">꽃</option><option value="1" data-en="Person">인물</option><option value="2" data-en="Building">건물</option><option value="3" data-en="None">없음</option></select></label><label><span data-en="End">종료</span><select id="end20"><option value="0" data-en="Flower">꽃</option><option value="1" data-en="Person">인물</option><option value="2" data-en="Building">건물</option></select></label><label><span data-en="Easing">가감속</span><select id="ease20"><option value="0" data-en="Linear">일정</option><option value="1" data-en="Ease in/out">부드럽게</option></select></label></div><p id="focus20"></p></div><label class="vcheck" id="rackRepeat21"><input id="loop20" type="checkbox"><span data-en="Repeat">반복</span></label><p id="demo20"></p></fieldset></div>
  <div class="tabs" id="tabs"><button class="on" data-t="0" data-en="Camera·Lens">카메라·렌즈</button><button data-t="1" data-en="Exposure">노출</button><button data-t="2" data-en="Subject·Motion">피사체·움직임</button></div>
 
  <div class="tp on" id="tp0">
@@ -339,7 +350,7 @@ if(location.protocol==='https:' && /^(www\.)?emptygarden\.net$/i.test(location.h
  <div id="diffDetail" class="diffDetail"></div>
  <ul class="ex" id="expl"></ul>
 </section>
-<div class="credit">V2.0 · Developed &amp; published by <span class="who">Heo, Jeong</span><br>© 2026–2027 Heo, Jeong<span id="vnote"></span></div>
+<div class="credit">V2.1 · Developed &amp; published by <span class="who">Heo, Jeong</span><br>© 2026–2027 Heo, Jeong<span id="vnote"></span></div>
 </div>
 </div>
 
@@ -348,7 +359,7 @@ if(location.protocol==='https:' && /^(www\.)?emptygarden\.net$/i.test(location.h
  <p id="shareSummary"></p>
  <div id="qrPlace"><canvas id="linkQR" width="980" height="980" role="img" aria-label="QR"></canvas></div>
  <p class="shareNote" data-en="Scan to open these settings. Saved A/B images are not included.">스캔하면 현재 설정이 열립니다. A/B 저장 이미지는 포함되지 않습니다.</p>
- <p class="shareNote notice" id="localOnly" data-en="This link opens the public site. Upload V2.0 first, or test the link below in this file.">이 링크는 공개 사이트로 연결됩니다. V2.0 배포 전에는 아래 ‘링크 불러오기’로 이 파일에서 테스트하세요.</p>
+ <p class="shareNote notice" id="localOnly" data-en="This link opens the public site. Upload V2.1 first, or test the link below in this file.">이 링크는 공개 사이트로 연결됩니다. V2.1 배포 전에는 아래 ‘링크 불러오기’로 이 파일에서 테스트하세요.</p>
  <div class="urlLine"><input type="text" id="shareURL" readonly aria-label="URL" spellcheck="false"><button type="button" class="chip ac" id="copyURL" data-en="Copy URL">URL 복사</button></div>
  <div class="shareActions"><button type="button" id="saveQR" class="chip" data-en="Save QR as PNG">QR 이미지 저장</button><button type="button" id="nativeShare" class="chip" data-en="Share…">기기로 공유</button></div>
  <details id="linkImport"><summary data-en="Load settings from a link">링크 불러오기</summary><div class="urlLine"><input type="text" aria-label="Lens Lab URL" id="importURL" maxlength="350" autocomplete="off" placeholder="https://emptygarden.net/lens-dof/#s19=…"><button id="applyURL" class="chip" type="button" data-en="Apply">적용</button></div></details>
@@ -2706,7 +2717,10 @@ function decode20(s){
 function view20(){
  const v=st.video||VDEF20,on=v.on;
  $('#guide20').hidden=!on;$('#guide20').dataset.frame=v.frame;
- $('#video20').hidden=$('#transport20').hidden=!on||MON;
+ const rack=on&&v.kind===1;
+ $('#video20').hidden=!on||MON;$('#transport20').hidden=!rack||MON;
+ $('#walk').disabled=$('#rsw').disabled=rack;
+ $('#rackRepeat21').hidden=$('#rackDuration21').hidden=!rack;
  document.querySelectorAll('[data-video-hide]').forEach(e=>e.hidden=on);
  for(const [id,val] of [['photo20',!on],['videoBtn20',on]]){const e=$('#'+id);e.classList.toggle('on',val);e.setAttribute('aria-pressed',val)}
  if(!on||MON)return;
@@ -2714,9 +2728,9 @@ function view20(){
  for(const k of FIELDS20.slice(0,11)){const e=$('#'+k+'20');if(document.activeElement!==e)e.value=['ndv','dur'].includes(k)?v[k]/10:v[k]}
  const p=[[0,3,1],[1,3,2],[0,1,2]].findIndex(a=>a[0]===v.start&&a[1]===v.mid&&a[2]===v.end);$('#preset20').value=p+1;
  $('#loop20').checked=v.loop;transport20();
- $('#demo20').textContent=v.kind?L('피사체는 고정됩니다. 프레임을 이동해 초점 변화를 확인하세요.','Subjects stay still. Scrub to inspect the focus pull.'):L('인물의 이동 속도는 일정한 패턴을 따릅니다. 같은 재생 위치에서 셔터 앵글을 비교하세요.','Motion follows the same pattern. Compare shutter angles at the same playhead position.');
+ $('#demo20').textContent=v.kind?L('피사체는 고정됩니다. 프레임을 이동해 초점 변화를 확인하세요.','Subjects stay still. Scrub to inspect the focus pull.'):L('피사체·움직임 탭의 걷기 버튼과 좌우 속도 슬라이더가 즉시 적용됩니다. 좌우 이동 중 셔터 앵글을 바꿔 잔상을 비교하세요.','Use Walk and side-to-side speed in Subject · Motion. Change shutter angle during lateral movement to compare blur.');
 }
-function transport20(){const v=st.video,e=$('#seek20');e.max=v.dur/10;e.value=v.time;$('#time20').textContent=v.time.toFixed(2)+' / '+(v.dur/10).toFixed(1)+' s';$('#play20').textContent=v.play?L('Ⅱ 일시정지','Ⅱ Pause'):L('▶ 재생','▶ Play')}
+function transport20(){const v=st.video,e=$('#seek20');e.max=v.dur/10;e.value=v.time;$('#time20').textContent=v.time.toFixed(2)+' / '+(v.dur/10).toFixed(1)+' s';$('#play20').textContent=v.play?L('Ⅱ 초점 이동 일시정지','Ⅱ Pause focus pull'):L('▶ 초점 이동 시작','▶ Start focus pull')}
 function updateVideo20(P,E){if(MON)return;const v=st.video;
  const n=E.need,rec=n<=0.05?(n<-.05?L('ND로 보정할 수 없는 저노출','Underexposed; ND cannot correct this'):L('Clear 권장','Clear suggested')):n>8?L('ND 8스톱 초과 필요','More than 8 stops required'):L('ND 약 '+n.toFixed(1)+'스톱 권장','About '+n.toFixed(1)+' stops of ND suggested');
  put('#exp20','textContent',shutter20(E.t)+' s · ISO '+E.iso+' · ND '+ndStops20(v).toFixed(1)+' EV · '+L('노출 ','Exposure ')+(E.dev>=0?'+':'')+E.dev.toFixed(1)+' EV · '+rec);
@@ -2732,7 +2746,7 @@ function init20(){
  for(const k of FIELDS20.slice(0,12)){
   const e=$('#'+k+'20');e.onchange=()=>{const v=st.video;if(k==='loop')v.loop=e.checked;
    else if(k==='ndv'||k==='dur'){const n=Number(e.value);if(e.value!==''&&Number.isFinite(n))v[k]=clamp(Math.round(n*10),k==='dur'?10:0,k==='dur'?200:80);e.value=v[k]/10;v.time=Math.min(v.time,v.dur/10)}
-   else v[k]=Number(e.value);
+   else {v[k]=Number(e.value);if(k==='kind'){v.play=false;v.time=0;}}
    view20();dirty=true;
   };
  }
@@ -3122,7 +3136,7 @@ function render(){
  const dev=clamp(E.dev,-6,6);
  // 사람 움직임
  const A=0.5,v=st.video;let px=st.sway>0?A*Math.sin(st.phase):0,vx=st.sway>0?(st.sway/10)*Math.cos(st.phase):0;
- if(v?.on){const phase=2*Math.PI*(Math.floor(v.time*FPS20[v.fps]+1e-8)/FPS20[v.fps])/2.4;px=v.kind?0:A*Math.sin(phase);vx=v.kind?0:A*2*Math.PI/2.4*Math.cos(phase);updateVideo20(P,E)}
+ if(v?.on){if(v.kind){px=0;vx=0}else if(st.sway>0){const phase=st.phase-(st.phase%(st.sway/5/FPS20[v.fps]));px=A*Math.sin(phase);vx=(st.sway/10)*Math.cos(phase)}updateVideo20(P,E)}
  drawSky(P);drawGround(P);
  const infos=[];
  for(const k of DYN){const i=drawObj(k,P,{px},Math.abs(vx)*E.t);if(i)infos.push(i)}
@@ -3236,7 +3250,7 @@ function updateUI(P,E,infos){
   C:L('카메라가 이동하되 <b>초점거리를 자동으로 바꿔 피사체(인물)의 크기를 일정하게</b> 유지합니다. 멀어질수록 망원이 되어 배경이 크게 압축되고 더 흐려집니다.','The camera moves while <b>focal length adjusts to keep the person the same size</b>. Farther back means longer lens, a more compressed and blurrier background.')};
  put('#mhint','innerHTML',mh[st.mode]);
  {const t=st.mode==='A'?L('카메라 ↔ 인물 거리 (인물 이동) ','Camera ↔ person (person moves) '):L('카메라 ↔ 인물 거리 (카메라 이동) ','Camera ↔ person (camera moves) ');if(_cache.dlab!==t){_cache.dlab=t;$('#dlab').firstChild.textContent=t}}
- $('#walk').classList.toggle('ac',st.walk);put('#walk','textContent',st.walk?L('■ 걷기 멈춤','■ Stop walking'):L('▶ 앞뒤로 걷기','▶ Walk back and forth'));
+ const rackWalking=st.video?.on&&st.video.kind===1;$('#walk').classList.toggle('ac',st.walk&&!rackWalking);put('#walk','textContent',rackWalking?L('랙 포커스 중 걷기 정지','Walking paused during rack focus'):st.walk?L('■ 걷기 멈춤','■ Stop walking'):L('▶ 앞뒤로 걷기','▶ Walk back and forth'));
  // 샷 크기·배경 거리
  setV('#rbg',invLog(st.bg,0.5,4));
  {const gap=zOf(OBJS.chart.z)-P.pz;put('#vbg','innerHTML','×'+st.bg.toFixed(1)+'<em>'+(gap>0?L('인물 뒤 해상도판까지 ','test chart behind person: ')+fmtD(gap):L('인물이 해상도판보다 뒤','person is behind the chart'))+'</em>')}
@@ -3487,7 +3501,7 @@ function comparison19(){
  rect(0,0,1920,1080,'#0e131d');
  label('EMPTY GARDEN   /   VIDEO LAB',48,47,22,light,750);
  label(L('렌즈와 피사계심도 비교','Lens & depth of field'),48,109,46,ink,750);
- label('LENS LAB     /     V2.0',1872,52,23,mut,650,500,'right');
+ label('LENS LAB     /     V2.1',1872,52,23,mut,650,500,'right');
  label(L('각 QR을 스캔하면 해당 촬영 설정이 열립니다.','Scan either QR code to open that setup.'),1872,104,23,mut,500,800,'right');
  for(let i=0;i<2;i++){
   const letter='AB'[i],v=ab[letter],p=v.i,s=v.st,x=48+928*i,col=i===0?'#ffda78':'#92ddff';
@@ -3617,7 +3631,7 @@ function renderSite(){
 }
 function applyLang(){
  document.documentElement.lang=LANG;
- document.title=MON?L('모니터 — 렌즈 시뮬레이터','Monitor — Lens Simulator'):L('렌즈·피사계심도 시뮬레이터 V2.0 | Empty Garden','Lens & Depth of Field Simulator V2.0 | Empty Garden');
+ document.title=MON?L('모니터 — 렌즈 시뮬레이터','Monitor — Lens Simulator'):L('렌즈·피사계심도 시뮬레이터 V2.1 | Empty Garden','Lens & Depth of Field Simulator V2.1 | Empty Garden');
  document.querySelectorAll('[data-en]').forEach(el=>{if(el._ko===undefined)el._ko=el.innerHTML;el.innerHTML=LANG==='en'?el.getAttribute('data-en'):el._ko});
  document.querySelectorAll('[data-en-title]').forEach(el=>{if(el._kot===undefined)el._kot=el.title;el.title=LANG==='en'?el.getAttribute('data-en-title'):el._kot});
  SENS.forEach((x,i)=>{if(sel.options&&sel.options[i])sel.options[i].textContent=LANG==='en'?x[2]:x[0]});
@@ -3644,10 +3658,11 @@ function tick(ts){
   const j=JSON.stringify(o.__st);if(j!==monLast){monLast=j;Object.assign(st,JSON.parse(j));view20();dirty=true}
  }else{
   if(!remote&&!$('#sceneShare').open)moveStep(dt);
-  if(st.video?.on&&!$('#sceneShare').open)advance20(dt);
-  if(!st.video?.on&&st.walk&&!$('#sceneShare').open){const [a,b]=distRange();const lo=clamp(1.2,a,b),hi=clamp(10,a,b);st.dist+=walkDir*1.2*dt;
+  const rack=st.video?.on&&st.video.kind===1;
+  if(rack&&!$('#sceneShare').open)advance20(dt);
+  if(!rack&&st.walk&&!$('#sceneShare').open){const [a,b]=distRange();const lo=clamp(1.2,a,b),hi=clamp(10,a,b);st.dist+=walkDir*1.2*dt;
    if(st.dist>=hi){st.dist=hi;walkDir=-1}if(st.dist<=lo){st.dist=lo;walkDir=1}dirty=true}
-  if(!st.video?.on&&st.sway>0&&!$('#sceneShare').open){st.phase+=dt*(st.sway/10)/0.5;dirty=true}
+  if(!rack&&st.sway>0&&!$('#sceneShare').open){st.phase+=dt*(st.sway/10)/0.5;dirty=true}
  }
  if(noise._on&&ts-noiseT>110){noiseT=ts;const id=nctx.createImageData(480,270);const d=id.data;
   for(let i=0;i<d.length;i+=4){const v=128+(Math.random()-.5)*150;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}nctx.putImageData(id,0,0)}
@@ -3692,7 +3707,7 @@ function parse19(raw){
 }
 function restoreLink(raw,manual=false){
  if(!manual&&!raw.startsWith(HASH_19))return false;
- let config,video;try{const parts=raw.split('~');if(parts.length>2)throw Error('format');config=parse19(parts[0]);video=decode20(parts[1])}catch(e){const t=L('유효한 V2.0 설정 링크가 아닙니다.','This is not a valid V2.0 link.');if(manual)$('#shareResult').textContent=t;else toast19(t);return false}
+ let config,video;try{const parts=raw.split('~');if(parts.length>2)throw Error('format');config=parse19(parts[0]);video=decode20(parts[1])}catch(e){const t=L('유효한 V2.1 설정 링크가 아닙니다.','This is not a valid V2.1 link.');if(manual)$('#shareResult').textContent=t;else toast19(t);return false}
  clearPreset();home=null;keys.clear();remote=false;shotWarn=null;Object.assign(st,config.v);st.video=video;view20();walkDir=config.dir;LANG=config.lang;
  document.querySelectorAll('#presets .chip').forEach(b=>b.classList.toggle('on',b.dataset.p===st.preset));
  syncControls();applyLang();dirty=true;toast19(L('공유된 촬영 설정을 불러왔습니다.','Shared settings loaded.'));return true;
@@ -3735,6 +3750,11 @@ $('#applyURL').onclick=()=>{if(restoreLink($('#importURL').value,true))closeDial
 $('#importURL').addEventListener('keydown',e=>{if(e.key==='Enter')$('#applyURL').click()});
 
 init20();
+if(!MON){
+ const mq=matchMedia('(min-width:861px) and (min-height:521px)');
+ const layout=()=>{const dst=$(mq.matches?'#previewColumn21':'#side');for(const id of ['#dia','#rea','.credit'])dst.appendChild($(id));};
+ mq.addEventListener?mq.addEventListener('change',layout):mq.addListener(layout);layout();
+}
 if(!MON)restoreLink(location.hash);
 applyLang();syncControls();resize();requestAnimationFrame(tick);
 </script>

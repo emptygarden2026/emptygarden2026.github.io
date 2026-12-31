@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>렌즈·피사계심도·배율·노출 시뮬레이터 V1.7</title>
+<title>렌즈·피사계심도·배율·노출 시뮬레이터 V1.8</title>
 <style>
 .vl-back{display:inline-flex;align-items:center;gap:4px;color:inherit;opacity:.85;text-decoration:none;border:1px solid currentColor;border-radius:20px;padding:1px 10px;font:600 11px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:0;white-space:nowrap;flex:0 0 auto;margin-right:8px;vertical-align:middle}.vl-back:hover,.vl-back:focus-visible{opacity:1}
 
@@ -134,10 +134,46 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
 #stage:hover #khint{opacity:.9}
 .mon #khint{display:none}
 @media (pointer:coarse){#khint{display:none}}
+/* V1.8 */
+h1 .ver{font-size:.8em;font-weight:700;color:var(--ac);white-space:nowrap;margin-left:4px}
+.tools .vl-back{display:none}
+@media (max-height:520px) and (orientation:landscape){.tools .vl-back{display:inline-flex;margin:0;color:var(--mut)}}
+.sub{font-size:13px;color:var(--mut);margin:0 0 5px}
+.chips.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.chips.g5 .chip{padding:8px 1px;border-radius:12px;font-size:12px;text-align:center;white-space:nowrap}
+.abrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.abrow .chip{padding:8px 2px;border-radius:12px;font-weight:700;white-space:nowrap}
+#ab{display:none;grid-area:ab}#ab.on{display:block}
+body.hasab .app{grid-template-areas:"pre pan" "ab pan" "dia pan" "rea pan";grid-template-rows:auto auto auto 1fr}
+@media (max-width:860px) and (min-height:521px){
+ body.hasab .app{grid-template-areas:"pre" "ab" "pan" "dia" "rea";grid-template-rows:none}
+ body.hasab #pre{position:static}
+ #ab{margin:0 8px}
+}
+.abhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.abhead h3{margin:0}
+.abhead .chip{padding:5px 10px}
+#abgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:860px){#abgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-height:520px) and (orientation:landscape){#abgrid{grid-template-columns:minmax(0,1fr)}}
+.abframe{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#121722}
+.snap{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#9cc8ee}
+.snap .nz{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:overlay}
+.abempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:8px}
+.abtag{position:absolute;left:6px;top:6px;z-index:40;background:var(--ac);color:#201800;font-weight:800;border-radius:7px;padding:0 9px;font-size:15px}
+.abcap{font-size:12.5px;line-height:1.55;margin:6px 0;font-variant-numeric:tabular-nums}
+.abbtns{display:flex;gap:6px}.abbtns .chip{padding:6px 10px;font-size:12px}
 </style>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ESM9ENJ378"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-ESM9ENJ378');
+</script>
 </head>
 <body>
-<header><div class="brand"><div class="eyebrow"><a class="vl-back" href="/" title="Empty Garden Video Lab 표지로" data-en-title="Empty Garden Video Lab home">← Video Lab</a> LENS LAB / V1.7</div><h1 data-en="📷 Lens · Depth of Field · Magnification · Exposure Simulator">📷 렌즈 · 피사계심도 · 배율 · 노출 시뮬레이터</h1></div><div class="hr"><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span id="vis"></span><small>V1.7 · Developed &amp; published by <span class="who">Heo, Jeong</span></small></div></header>
+<header><div class="brand"><div class="eyebrow"><a class="vl-back" href="https://emptygarden.net/" title="Empty Garden Video Lab 표지로" data-en-title="Empty Garden Video Lab home">← Video Lab</a> LENS LAB</div><h1 data-en="📷 Lens · Depth of Field · Magnification · Exposure Simulator <span class='ver'>V1.8</span>">📷 렌즈 · 피사계심도 · 배율 · 노출 시뮬레이터 <span class="ver">V1.8</span></h1></div><div class="hr"><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span><span id="vis"></span><small>V1.8 · Developed &amp; published by <span class="who">Heo, Jeong</span></small></div></header>
 <div class="app">
 
 <section id="pre">
@@ -156,8 +192,13 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
 </section>
 
 <div id="side">
+<section id="ab" class="card">
+ <div class="abhead"><h3 data-en="◫ A/B comparison">◫ A/B 비교</h3><button type="button" class="chip" id="abClose" data-en="✕ Close">✕ 닫기</button></div>
+ <div id="abgrid"><div class="abslot" data-k="A"></div><div class="abslot" data-k="B"></div></div>
+</section>
 <section id="pan" class="card">
- <div class="tools"><button class="chip" id="rst" data-en="↺ Reset all">↺ 전체 초기화</button><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span></div>
+ <div class="tools"><a class="vl-back" href="https://emptygarden.net/">← Video Lab</a><button class="chip" id="rst" data-en="↺ Reset all">↺ 전체 초기화</button><span class="lang"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span></div>
+ <div class="abrow"><button type="button" class="chip" id="saveA" data-en="📌 Save A">📌 A에 저장</button><button type="button" class="chip" id="saveB" data-en="📌 Save B">📌 B에 저장</button><button type="button" class="chip" id="abShow" data-en="◫ Compare">◫ A/B 비교</button></div>
  <div class="tabs" id="tabs"><button class="on" data-t="0" data-en="Camera·Lens">카메라·렌즈</button><button data-t="1" data-en="Exposure">노출</button><button data-t="2" data-en="Subject·Motion">피사체·움직임</button></div>
 
  <div class="tp on" id="tp0">
@@ -168,11 +209,16 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
    <button class="chip" data-p="macro" data-en="🌷 Close-up<small>Shallow DoF · 100mm ƒ/2.8</small>">🌷 근접<small>근접·얕은 피사계심도 · 100mm ƒ/2.8</small></button>
   </div>
   <div class="hint phint" id="phint" style="display:none"></div>
+  <div class="sub" data-en="Shot size — same lens, camera distance and height change">샷 크기 — 렌즈는 그대로, 카메라 거리·높이가 바뀜</div>
+  <div class="chips g5" id="shots"><button type="button" class="chip" data-s="close" data-en="Close">클로즈업</button><button type="button" class="chip" data-s="bust" data-en="Bust">바스트</button><button type="button" class="chip" data-s="waist" data-en="Waist">웨이스트</button><button type="button" class="chip" data-s="knee" data-en="Knee">니</button><button type="button" class="chip" data-s="full" data-en="Full">풀</button></div>
+  <div class="hint" id="shotmsg" style="display:none"></div>
   <div class="row"><label data-en="Sensor size (camera)">센서 크기 (카메라)</label><select id="sensor"></select></div>
   <div class="row"><label><span data-en="Focal length">초점거리</span> <b id="vf"></b></label><input type="range" id="rf" min="0" max="1000"></div>
   <div class="row"><label><span data-en="Aperture">조리개</span> <b id="vn"></b></label><input type="range" id="rn" min="0" max="25" step="1"></div>
   <div class="row"><label><span data-en="Focus distance">초점 맞춘 거리</span> <b id="vs"></b></label><input type="range" id="rs" min="0" max="1000"></div>
   <div class="chk"><input type="checkbox" id="af" checked><label for="af" style="margin:0;color:var(--tx)" data-en="AF tracking — focus stays on the person">AF 추적 — 초점이 항상 인물에 맞음</label></div>
+  <div class="row"><label><span data-en="Background distance">배경 거리</span> <b id="vbg"></b></label><input type="range" id="rbg" min="0" max="1000"></div>
+  <div class="hint" style="margin-top:-6px" data-en="The person stays put; only the scenery behind moves closer or farther. Compare the blur.">인물은 그대로 두고 뒤의 배경만 가까이·멀리 옮깁니다. 흐림이 어떻게 달라지는지 비교해 보세요.</div>
   <div class="row"><label><span data-en="Blur boost">블러 강조</span> <b id="vx"></b></label><input type="range" id="rx" min="10" max="30" step="1"></div>
   <div class="hint" data-en="Blur boost 1.0× = true to life. About 1.5× reads well on small screens.">블러 강조 1.0× = 실제 비율 그대로. 작은 화면에서는 1.5× 정도가 보기 좋습니다.</div>
  </div>
@@ -215,7 +261,7 @@ body.split #gear{background:var(--ac);color:#201800;border-color:var(--ac)}
  <div class="grid" id="grid"></div>
  <ul class="ex" id="expl"></ul>
 </section>
-<div class="credit">V1.7 · Developed &amp; published by <span class="who">Heo, Jeong</span><br>© 2026 Heo, Jeong<span id="vnote"></span></div>
+<div class="credit">V1.8 · Developed &amp; published by <span class="who">Heo, Jeong</span><br>© 2026 Heo, Jeong<span id="vnote"></span></div>
 </div>
 </div>
 
@@ -233,7 +279,9 @@ const ISOS=[50,100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,
 const SHUT=[1,1/1.25,1/1.6,1/2,1/2.5,1/3,1/4,1/5,1/6,1/8,1/10,1/13,1/15,1/20,1/25,1/30,1/40,1/50,1/60,1/80,1/100,1/125,1/160,1/200,1/250,1/320,1/400,1/500,1/640,1/800,1/1000,1/1250,1/1600,1/2000,1/2500,1/3200,1/4000,1/5000,1/6400,1/8000];
 const SENS=[['중형 44×33mm (×0.79)',0.79,'Medium format 44×33mm (×0.79)'],['풀프레임 36×24mm (×1.0)',1,'Full frame 36×24mm (×1.0)'],['APS-C 소니·니콘·후지 23.5×15.6mm (×1.5)',1.5,'APS-C Sony/Nikon/Fuji 23.5×15.6mm (×1.5)'],['APS-C 캐논 22.3×14.9mm (×1.6)',1.6,'APS-C Canon 22.3×14.9mm (×1.6)'],['마이크로 포서스 17.3×13mm (×2.0)',2,'Micro Four Thirds 17.3×13mm (×2.0)'],['1인치 13.2×8.8mm (×2.7)',2.7,'1-inch 13.2×8.8mm (×2.7)']];
 const RULER=[1,2,3,5,8,12,20];
-const st={c:1,f:85,ap:APS.indexOf(2),s:3.5,af:true,xm:'A',shut:21,iso:1,autoISO:true,ev:13,mode:'A',dist:3.5,sway:0,walk:false,exag:1.5,labels:true,ruler:true,fRef:50,dRef:3,phase:0,tab:0,focusPin:false,camX:0,camZ:0,pzW:4,camH:1.6};
+const st={c:1,f:85,ap:APS.indexOf(2),s:3.5,af:true,xm:'A',shut:21,iso:1,autoISO:true,ev:13,mode:'A',dist:3.5,sway:0,walk:false,exag:1.5,labels:true,ruler:true,fRef:50,dRef:3,phase:0,tab:0,focusPin:false,camX:0,camZ:0,pzW:4,camH:1.6,bg:1};
+const zOf=z=>PZ0+(z-PZ0)*st.bg; /* 배경 물체 위치 */
+let hudH=44;
 const DEF=JSON.parse(JSON.stringify(st));window.__st=st;
 let W=900,H=506,dpr=1,dirty=true;
 
@@ -439,6 +487,8 @@ function resize(){
  W=nW;H=Math.floor(W*9/16);
  dpr=Math.min(devicePixelRatio||1,2);
  const stg=$('#stage');stg.style.width=W+'px';stg.style.height=H+'px';
+ const hf=Math.round(clamp(W/52,13,32));hudH=Math.round(hf*2.6+12);
+ $('#hudt').style.fontSize=hf+'px';$('#meter').style.zoom=W<420?0.8:(hf/14).toFixed(2);$('#khint').style.bottom=(hudH+4)+'px';
  for(const k in layers){const L=layers[k];L.cv.width=Math.round((W+2*M)*dpr);L.cv.height=Math.round((H+2*M)*dpr);
   L.cv.style.width=(W+2*M)+'px';L.cv.style.height=(H+2*M)+'px';L.cv.style.left=(-M)+'px';L.cv.style.top=(-M)+'px';}
  ovc.width=Math.round(W*dpr);ovc.height=Math.round(H*dpr);
@@ -519,7 +569,7 @@ function drawGround(P){
 }
 function drawLights(key,list,P,zsort){
  const L=layers[key],c=ctxPrep(L);L.cv.style.filter='none';let any=false;
- for(const l of list){const d=l.z-P.cam;if(d<0.6)continue;const S=P.S(d);const X=W/2+(l.x-st.camX)*S,Y=H/2+(st.camH-l.h)*S;
+ for(const l of list){const d=zOf(l.z)-P.cam;if(d<0.6)continue;const S=P.S(d);const X=W/2+(l.x-st.camX)*S,Y=H/2+(st.camH-l.h)*S;
   const D=Math.max(P.cocPx(d),2);const r=D/2+0.8;if(X<-r||X>W+r||Y<-r||Y>H+r)continue;any=true;
   const a=clamp(0.9*Math.pow(3/Math.max(r,3),0.9),0.15,0.9);
   const g=c.createRadialGradient(X,Y,0,X,Y,r);
@@ -531,7 +581,7 @@ function drawLights(key,list,P,zsort){
 }
 function drawObj(key,P,ex,mblur){
  const o=OBJS[key],L=layers[key];
- const z=key==='person'?P.pz:o.z;const d=z-P.cam;
+ const z=key==='person'?P.pz:key==='flower'?o.z:zOf(o.z);const d=z-P.cam;
  if(d<0.3){L.cv.style.display='none';return null}
  const xo=key==='person'?ex.px:0;
  const S=P.S(d),X=W/2+(o.x+xo-st.camX)*S,Y=H/2+st.camH*S;
@@ -553,7 +603,8 @@ function drawObj(key,P,ex,mblur){
  return info;
 }
 
-let lastInfos=[],lastP=null,lastE=null;
+let lastInfos=[],lastP=null,lastE=null,shotWarn=null;
+const SHOTS={close:{h:0.46,c:1.62},bust:{h:0.68,c:1.52},waist:{h:1.0,c:1.38},knee:{h:1.48,c:1.17},full:{h:2.1,c:0.93}};
 function render(){
  const P=calc(),E=calcExp(P);lastP=P;lastE=E;
  const dev=clamp(E.dev,-6,6);
@@ -562,7 +613,7 @@ function render(){
  drawSky(P);drawGround(P);
  const infos=[];
  for(const k of DYN){const i=drawObj(k,P,{px},Math.abs(vx)*E.t);if(i)infos.push(i)}
- const fl=drawLights('farLights',LIGHTS_FAR,P,38),ml=drawLights('midLights',LIGHTS_MID,P,14);
+ const fl=drawLights('farLights',LIGHTS_FAR,P,zOf(38)),ml=drawLights('midLights',LIGHTS_MID,P,zOf(14));
  const order=infos.map(i=>({k:i.key,d:i.d})).concat([{k:'farLights',d:fl.d},{k:'midLights',d:ml.d}]).sort((a,b)=>b.d-a.d);
  order.forEach((o,i)=>layers[o.k].cv.style.zIndex=3+i);layers.sky.cv.style.zIndex=0;layers.ground.cv.style.zIndex=1;
  lastInfos=infos;
@@ -574,23 +625,48 @@ function render(){
  updateUI(P,E,infos);
 }
 
+/* 얼굴(머리 + AF 박스)이 차지하는 화면 영역 */
+function faceRect(p){const bw=Math.max(0.2*p.S,26),bh=bw*1.15,fy=p.Y-1.63*p.S,half=Math.max(0.12*p.S,bw/2);
+ const top=Math.min(p.Y-1.79*p.S,fy-bh/2),bot=Math.max(p.Y-1.50*p.S,fy+bh/2);
+ return {x:p.X-half-2,y:top-2,w:2*half+4,h:bot-top+4};}
+const hitR=(x,y,w,h,r)=>x<r.x+r.w&&x+w>r.x&&y<r.y+r.h&&y+h>r.y;
+function placeLabel(i,tw,hh,placed,face,botLim){
+ const maxX=Math.max(4,W-tw-4),cX=clamp((Math.max(i.l,0)+Math.min(i.r,W))/2-tw/2,4,maxX),low=Math.max(4,botLim);
+ const free=(x,y)=>x>=4&&x<=maxX&&y>=4&&y<=low&&!placed.some(r=>hitR(x,y,tw,hh,r));
+ if(i.key==='person'&&face){
+  const beside=clamp(face.y+face.h-hh,4,low);
+  const cand=[[cX,clamp(i.Y-1.16*i.S,4,low)], /* 가슴 아래 */
+   [face.x+face.w+8,beside],[face.x-tw-8,beside], /* 얼굴 옆 */
+   [maxX,low],[4,low],[cX,face.y-hh-6], /* 아래 모서리, 머리 위 */
+   [maxX,46],[4,low-hh-6]];
+  const area=q=>Math.max(0,Math.min(q[0]+tw,face.x+face.w)-Math.max(q[0],face.x))*Math.max(0,Math.min(q[1]+hh,face.y+face.h)-Math.max(q[1],face.y));
+  /* 얼굴이 화면을 가득 채워 빈자리가 없으면 가장 덜 겹치는 아래 모서리 */
+  return cand.find(q=>free(q[0],q[1]))||[[maxX,low],[4,low]].sort((a,b)=>area(a)-area(b))[0];
+ }
+ let y=clamp(Math.max(i.t,0)+6,4,low);
+ for(let k=0;k<8;k++){const o=placed.find(r=>hitR(cX,y,tw,hh,r));if(!o)break;y=o.y+o.h+3}
+ if(free(cX,y))return [cX,y];
+ if(face)for(const x of [face.x-tw-8,face.x+face.w+8])if(free(x,y))return [x,y];
+ return null; /* 자리가 없으면 배경 라벨은 생략 */
+}
+
 function drawOverlay(P,infos,E){
  const c=ov;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
  const fs=clamp(W/60,10,13);
  // 거리 눈금
  if(st.ruler){c.font='700 '+fs+'px system-ui,sans-serif';c.textBaseline='middle';
-  for(const d of RULER){const y=H/2+st.camH*P.S(d);if(y<H/2+8||y>H-38)continue;const ok=d>=P.near&&d<=P.far;
+  for(const d of RULER){const y=H/2+st.camH*P.S(d);if(y<H/2+8||y>H-hudH)continue;const ok=d>=P.near&&d<=P.far;
    c.strokeStyle=ok?'#46d27a':'rgba(255,255,255,.75)';c.lineWidth=2;c.beginPath();c.moveTo(0,y);c.lineTo(12,y);c.stroke();
    const t=d+'m';const tw=c.measureText(t).width;c.fillStyle='rgba(0,0,0,.55)';c.fillRect(14,y-fs/2-2,tw+8,fs+4);c.fillStyle=ok?'#6dffa4':'#fff';c.textAlign='left';c.fillText(t,18,y);}}
- // 라벨 칩 + AF 박스
- const placed=[];
+ // 라벨 칩 + AF 박스 (라벨은 인물 얼굴을 가리지 않는 곳에)
  if(st.labels){c.font='700 '+fs+'px system-ui,sans-serif';c.textBaseline='middle';c.textAlign='left';
-  for(const i of infos){if(!i.vis)continue;const r=P.coc(i.d)/P.cL;const sharp=r<=1.05;
+  const per=infos.find(i=>i.key==='person'&&i.vis),face=per?faceRect(per):null,placed=face?[face]:[],hh=fs+8,botLim=H-hudH-hh-2;
+  const list=infos.filter(i=>i.vis).sort((a,b)=>(b.key==='person')-(a.key==='person'));
+  for(const i of list){const r=P.coc(i.d)/P.cL;const sharp=r<=1.05;
    const txtc=L(i.o.name,i.o.nameEn)+' '+fmtD(i.d)+' '+(sharp?L('선명','Sharp'):L('흐림 ×','Blur ×')+(r<10?r.toFixed(1):Math.round(r)));
-   const tw=c.measureText(txtc).width+12,hh=fs+8;
-   let cx=clamp((Math.max(i.l,0)+Math.min(i.r,W))/2-tw/2,4,W-tw-4),cy=clamp(Math.max(i.t,0)+6,4,H-hh-30);
-   for(let k=0;k<8;k++){if(placed.some(p=>cx<p[0]+p[2]&&cx+tw>p[0]&&cy<p[1]+p[3]&&cy+hh>p[1]))cy+=hh+3;else break}
-   placed.push([cx,cy,tw,hh]);
+   const tw=c.measureText(txtc).width+12;
+   const pos=placeLabel(i,tw,hh,placed,face,botLim);if(!pos)continue;const cx=pos[0],cy=pos[1];
+   placed.push({x:cx,y:cy,w:tw,h:hh});
    c.fillStyle='rgba(0,0,0,.62)';c.beginPath();c.roundRect?c.roundRect(cx,cy,tw,hh,hh/2):c.rect(cx,cy,tw,hh);c.fill();
    c.strokeStyle=sharp?'#46d27a':'#ff7a59';c.lineWidth=1.5;c.stroke();
    c.fillStyle=sharp?'#6dffa4':'#ffb199';c.fillText(txtc,cx+6,cy+hh/2+0.5);}}
@@ -648,6 +724,13 @@ function updateUI(P,E,infos){
  put('#mhint','innerHTML',mh[st.mode]);
  {const t=st.mode==='A'?L('카메라 ↔ 인물 거리 (인물 이동) ','Camera ↔ person (person moves) '):L('카메라 ↔ 인물 거리 (카메라 이동) ','Camera ↔ person (camera moves) ');if(_cache.dlab!==t){_cache.dlab=t;$('#dlab').firstChild.textContent=t}}
  $('#walk').classList.toggle('ac',st.walk);put('#walk','textContent',st.walk?L('■ 걷기 멈춤','■ Stop walking'):L('▶ 앞뒤로 걷기','▶ Walk back and forth'));
+ // 샷 크기·배경 거리
+ setV('#rbg',invLog(st.bg,0.5,4));
+ {const gap=zOf(OBJS.chart.z)-P.pz;put('#vbg','innerHTML','×'+st.bg.toFixed(1)+'<em>'+(gap>0?L('인물 뒤 해상도판까지 ','test chart behind person: ')+fmtD(gap):L('인물이 해상도판보다 뒤','person is behind the chart'))+'</em>')}
+ document.querySelectorAll('#shots .chip').forEach(b=>{const k=SHOTS[b.dataset.s];b.classList.toggle('on',st.mode!=='C'&&Math.abs(st.camH-k.c)<0.001&&Math.abs(st.dist-clamp(shotDist(k,P.f),0.6,25))<0.01)});
+ {const m=$('#shotmsg');if(shotWarn&&(Math.abs(st.dist-shotWarn.d)>0.01||Math.round(P.f)!==shotWarn.f))shotWarn=null;
+  m.style.display=shotWarn?'block':'none';
+  if(shotWarn)put('#shotmsg','textContent',L(shotWarn.f+'mm로 이 샷을 잡으려면 '+fmtD(shotWarn.need)+'가 필요합니다. 거리 범위(0.6~25m)를 벗어나 가장 가까운 값으로 맞췄습니다. 초점거리를 바꿔 보세요.','At '+shotWarn.f+'mm this shot needs '+fmtD(shotWarn.need)+', outside the 0.6–25m range, so the nearest distance is used. Try another focal length.'))}
  // 수치
  const tot=P.far-P.near;const ratio=tot/P.s;
  const feel=!isFinite(P.far)?L('무한대까지 (팬포커스)','To infinity (pan focus)'):ratio<0.05?L('매우 얕음','Very shallow'):ratio<0.15?L('얕음','Shallow'):ratio<0.5?L('보통','Medium'):L('깊음','Deep');
@@ -661,7 +744,8 @@ function updateUI(P,E,infos){
  const ex=[];
  ex.push(L('<b>조리개</b> ƒ/','<b>Aperture</b> ƒ/')+APS[st.ap]+(APS[st.ap]<=2.8?L(' — 활짝 열려 피사계심도가 얕고 빛이 많이 들어옵니다.',' — wide open: shallow depth of field, lots of light.'):APS[st.ap]>=8?L(' — 많이 조여 피사계심도가 깊고 빛이 적게 들어옵니다.',' — stopped down: deep depth of field, less light.'):L(' — 중간 정도입니다.',' — in the middle.')));
  ex.push(L('<b>배율</b> ','<b>Magnification</b> ')+ms+L(' — 초점거리가 길거나 피사체가 가까울수록 배율이 커지고 피사계심도가 얕아집니다.',' — longer lens or closer subject means more magnification and shallower depth of field.'));
- if(st.c!==1)ex.push(L('<b>센서</b> ×','<b>Sensor</b> ×')+st.c+L(' 크롭 — 같은 화각을 만들려면 더 짧은 렌즈를 써서 피사계심도가 풀프레임 ƒ/',' crop — matching the view needs a shorter lens, so depth of field deepens to about full-frame ƒ/')+(P.N*P.c).toFixed(1)+L(' 정도로 깊어집니다.','.'));
+ if(st.c>1)ex.push(L('<b>센서</b> ×','<b>Sensor</b> ×')+st.c+L(' 크롭 — 같은 화각을 만들려면 더 짧은 렌즈를 써야 해서, 피사계심도가 풀프레임 ƒ/',' crop — matching the view needs a shorter lens, so depth of field deepens to about full-frame ƒ/')+(P.N*P.c).toFixed(1)+L(' 정도로 깊어집니다.','.'));
+ else if(st.c<1)ex.push(L('<b>센서</b> 중형 ×','<b>Sensor</b> medium format ×')+st.c+L(' — 같은 화각을 만들려면 더 긴 렌즈를 써야 해서, 피사계심도가 풀프레임 ƒ/',' — matching the view needs a longer lens, so depth of field gets shallower, about full-frame ƒ/')+(P.N*P.c).toFixed(1)+L(' 정도로 얕아집니다.','.'));
  if(per)ex.push(L('<b>인물</b> ','<b>Person</b> ')+fmtD(per.d)+(pr<=1.05?L(' — 선명 범위(',' — focus range (')+fmtD(P.near)+'~'+(isFinite(P.far)?fmtD(P.far):'∞')+L(') 안이라 초점이 맞습니다.','): inside, so in focus.'):L(' — 선명 범위(',' — focus range (')+fmtD(P.near)+'~'+(isFinite(P.far)?fmtD(P.far):'∞')+L(') 밖이라 흐려집니다 (허용 흐림의 약 ','): outside, so blurred (about ')+pr.toFixed(1)+L('배).','× the acceptable blur).')));
  ex.push(L('<b>노출</b> 조리개를 한 스톱 조이면 빛이 절반 → 셔터를 2배 느리게 하거나 ISO를 2배 올려야 같은 밝기입니다.','<b>Exposure</b> Closing one stop halves the light → double the shutter time or the ISO to keep brightness.'));
  put('#expl','innerHTML',ex.map(x=>'<li>'+x+'</li>').join(''));
@@ -673,9 +757,9 @@ const dia={items:[],geo:null};
 function drawDia(P,E){
  const cv=$('#dcv'),wc=Math.max(280,cv.parentElement.clientWidth-24);
  const items=[];
- for(const k of ['person','flower','chart','tree1','tree2','building']){const o=OBJS[k];const z=k==='person'?P.pz:o.z;const d=z-P.cam;if(d>=0.4)items.push({key:k,name:L(o.name,o.nameEn),icon:o.icon,d});}
+ for(const k of ['person','flower','chart','tree1','tree2','building']){const o=OBJS[k];const z=k==='person'?P.pz:k==='flower'?o.z:zOf(o.z);const d=z-P.cam;if(d>=0.4)items.push({key:k,name:L(o.name,o.nameEn),icon:o.icon,d});}
  items.push({key:'mtn',name:L('원경(산)','Mountains'),icon:'⛰️',d:Infinity});
- const padL=46,padR=84,aL=padL,aR=wc-padR,dmin=0.4,dmax=45;
+ const padL=46,padR=84,aL=padL,aR=wc-padR,dmin=0.4,dmax=Math.max(45,...items.map(i=>isFinite(i.d)?i.d*1.08:0));
  const xOf=d=>!isFinite(d)?aR+46:aL+(aR-aL)*Math.log(clamp(d,dmin,dmax)/dmin)/Math.log(dmax/dmin);
  const dOf=x=>dmin*Math.pow(dmax/dmin,clamp((x-aL)/(aR-aL),0,1));
  items.forEach(i=>i.x=xOf(i.d));
@@ -705,7 +789,7 @@ function drawDia(P,E){
  c.strokeStyle='#aab6cc';c.lineWidth=1.5;c.beginPath();c.moveTo(aL,axY);c.lineTo(aR+46,axY);c.stroke();
  c.fillStyle='#46d27a';c.fillRect(xn,axY-4,Math.max(3,xf-xn),8);
  c.textAlign='center';c.fillStyle='#aab6cc';c.font='11px system-ui,sans-serif';
- [0.5,1,2,3,5,10,20,40].forEach(d=>{const x=xOf(d);c.strokeStyle='#aab6cc';c.beginPath();c.moveTo(x,axY);c.lineTo(x,axY+6);c.stroke();c.fillText(d<1?'50cm':d+'m',x,axY+19)});
+ [0.5,1,2,3,5,10,20,40,80,160].filter(d=>d<=dmax).forEach(d=>{const x=xOf(d);c.strokeStyle='#aab6cc';c.beginPath();c.moveTo(x,axY);c.lineTo(x,axY+6);c.stroke();c.fillText(d<1?'50cm':d+'m',x,axY+19)});
  c.fillText('∞',aR+46,axY+19);
  c.font='700 12px system-ui,sans-serif';c.fillStyle='#6dffa4';
  c.textAlign='right';c.fillText(L('앞 ','Near ')+fmtD(P.near),clamp(xn,60,wc),axY+36);
@@ -766,6 +850,7 @@ $('#rn2').oninput=e=>{st.ap=+e.target.value;dirty=true};$('#rn2').value=st.ap;
 $('#rs').oninput=e=>{st.af=false;st.s=mapLog(+e.target.value,0.3,60);dirty=true};
 $('#af').onchange=e=>{st.af=e.target.checked;if(!st.af)st.s=lastP?lastP.s:st.dist;dirty=true};
 $('#rx').oninput=e=>{st.exag=+e.target.value/10;dirty=true};$('#rx').value=st.exag*10;
+$('#rbg').oninput=e=>{let v=mapLog(+e.target.value,0.5,4);if(Math.abs(v-1)<0.06)v=1;st.bg=v;dirty=true};
 $('#rev').oninput=e=>{st.ev=+e.target.value;dirty=true};$('#rev').value=st.ev;
 $('#rt').oninput=e=>{st.shut=+e.target.value;dirty=true};$('#rt').value=st.shut;
 $('#ri').oninput=e=>{let v=+e.target.value;if(st.xm==='A'&&st.autoISO&&v<1){v=1;e.target.value=1}st.iso=v;dirty=true};$('#ri').value=st.iso;
@@ -784,12 +869,12 @@ document.querySelectorAll('#xm button').forEach(b=>b.onclick=()=>{const x=b.data
 document.querySelectorAll('#sm button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
  if(m==='C'&&st.mode!=='C'){st.fRef=lastP?lastP.f:st.f;st.dRef=st.dist;st.af=true}
  if(st.mode==='C'&&m!=='C'&&lastP){st.f=Math.round(lastP.f)}
- st.mode=m;st.camZ=0;st.pzW=PZ0;home=null;document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y===b));setDist(st.dist)});
+ st.mode=m;st.camZ=0;st.pzW=PZ0;st.camH=1.6;home=null;document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y===b));setDist(st.dist)});
 function preset(p){
  if(home)st.mode=home.mode;st.camX=0;st.camZ=0;st.pzW=PZ0;home=null;keys.clear();
  st.mode=st.mode==='C'?'A':st.mode;document.querySelectorAll('#sm button').forEach(y=>y.classList.toggle('on',y.dataset.m===st.mode));
  st.xm='A';document.querySelectorAll('#xm button').forEach(y=>y.classList.toggle('on',y.dataset.x==='A'));
- st.af=true;st.camH=1.6;
+ st.af=true;st.camH=1.6;st.bg=1;
  if(p==='portrait'){st.f=85;st.ap=APS.indexOf(1.8);st.dist=3}
  if(p==='landscape'){st.f=24;st.ap=APS.indexOf(11);st.dist=6;st.af=false;const N=11,cL=0.03/st.c;st.s=(24*24/(N*cL)+24)/1000}
  if(p==='tele'){st.f=200;st.ap=APS.indexOf(4);st.dist=8}
@@ -826,6 +911,66 @@ function syncControls(){
 }
 function resetAll(){Object.assign(st,JSON.parse(JSON.stringify(DEF)));st.preset=null;if($('#phint'))$('#phint').style.display='none';document.querySelectorAll('#presets .chip').forEach(b=>b.classList.remove('on'));walkDir=1;home=null;keys.clear();syncControls();dirty=true}
 $('#rst').onclick=resetAll;
+/* ---------- 샷 크기: h=화면에 담는 높이(m), c=카메라 높이(m) ---------- */
+function shotDist(k,f){return k.h*f/(0.5625*36/st.c)+f/1000}
+document.querySelectorAll('#shots .chip').forEach(b=>b.onclick=()=>{
+ const k=SHOTS[b.dataset.s];if(st.mode==='C'&&lastP)st.f=Math.round(lastP.f);
+ clearPreset();keys.clear();home=null;
+ st.mode='B';st.camZ=0;st.pzW=PZ0;st.camX=0;st.camH=k.c;st.af=true;st.walk=false;
+ const need=shotDist(k,st.f);st.dist=clamp(need,0.6,25);
+ shotWarn=Math.abs(need-st.dist)>0.005?{need,d:st.dist,f:Math.round(st.f)}:null;
+ syncControls();dirty=true;
+});
+
+/* ---------- A/B 비교 ---------- */
+const ab={A:null,B:null};
+function snapshot(){
+ dirty=false;render();
+ const box=document.createElement('div');box.className='snap';box.style.width=W+'px';box.style.height=H+'px';
+ const sc=document.createElement('div');sc.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';sc.style.filter=scene.style.filter;box.appendChild(sc);
+ for(const k in layers){const src=layers[k].cv;if(src.style.display==='none')continue;
+  const cv=document.createElement('canvas');cv.className='ly';cv.width=Math.max(1,Math.round(src.width/dpr));cv.height=Math.max(1,Math.round(src.height/dpr));
+  cv.style.cssText=src.style.cssText;cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);sc.appendChild(cv)}
+ if(noise._on){const n=document.createElement('canvas');n.className='nz';n.width=480;n.height=270;n.getContext('2d').drawImage(noise,0,0);n.style.opacity=noise.style.opacity;box.appendChild(n)}
+ const P=lastP,E=lastE;
+ return {box,w:W,st:JSON.parse(JSON.stringify(st)),i:{f:Math.round(P.f),N:APS[st.ap],t:E.t,iso:Math.round(E.iso),dist:st.dist,s:P.s,near:P.near,far:P.far,bg:st.bg,c:st.c}};
+}
+function fitAB(){for(const k of ['A','B']){const fr=$('.abslot[data-k="'+k+'"] .abframe');if(fr&&ab[k]&&fr.clientWidth)ab[k].box.style.transform='scale('+(fr.clientWidth/ab[k].w)+')'}}
+function renderAB(){
+ for(const k of ['A','B']){
+  const slot=$('.abslot[data-k="'+k+'"]'),v=ab[k];slot.innerHTML='';
+  const fr=document.createElement('div');fr.className='abframe';slot.appendChild(fr);
+  if(v)fr.appendChild(v.box);else{const e=document.createElement('div');e.className='abempty';e.innerHTML=L('설정을 맞춘 뒤<br>「'+k+'에 저장」을 누르세요','Set it up, then press “Save '+k+'”');fr.appendChild(e)}
+  const tag=document.createElement('div');tag.className='abtag';tag.textContent=k;fr.appendChild(tag);
+  if(!v)continue;
+  const i=v.i,far=isFinite(i.far)?fmtD(i.far):'∞',dof=isFinite(i.far)?fmtD(i.far-i.near):'∞';
+  const cap=document.createElement('div');cap.className='abcap';
+  cap.innerHTML='<b>'+i.f+'mm ƒ/'+i.N+'</b> · '+shutLabel(i.t)+' · ISO '+i.iso
+   +'<br>'+L('거리 ','Distance ')+fmtD(i.dist)+L(' · 초점 ',' · Focus ')+fmtD(i.s)
+   +'<br>'+L('선명 ','Sharp ')+fmtD(i.near)+' ~ '+far+L(' (피사계심도 ',' (DoF ')+dof+')'
+   +'<br>'+L('배경 ×','Background ×')+i.bg.toFixed(1)+L(' · 센서 ×',' · Sensor ×')+i.c;
+  slot.appendChild(cap);
+  const bt=document.createElement('div');bt.className='abbtns';
+  const load=document.createElement('button');load.type='button';load.className='chip';load.textContent=L('이 설정 불러오기','Load these settings');
+  load.onclick=()=>{Object.assign(st,JSON.parse(JSON.stringify(v.st)));st.walk=false;home=null;keys.clear();clearPreset();syncControls();dirty=true};
+  const del=document.createElement('button');del.type='button';del.className='chip';del.textContent=L('지우기','Clear');
+  del.onclick=()=>{ab[k]=null;$('#save'+k).classList.remove('on');renderAB()};
+  bt.appendChild(load);bt.appendChild(del);slot.appendChild(bt);
+ }
+ fitAB();
+}
+function showAB(on){
+ document.body.classList.toggle('hasab',on);$('#ab').classList.toggle('on',on);$('#abShow').classList.toggle('ac',on);
+ if(on){renderAB();setTimeout(()=>{fitAB();$('#ab').scrollIntoView({behavior:'smooth',block:'nearest'})},160)}
+}
+['A','B'].forEach(k=>$('#save'+k).onclick=()=>{
+ ab[k]=snapshot();const b=$('#save'+k);b.classList.add('on');
+ b.textContent=L('✓ '+k+' 저장됨','✓ '+k+' saved');setTimeout(()=>{b.textContent=L('📌 '+k+'에 저장','📌 Save '+k)},1200);
+ if(ab.A&&ab.B)showAB(true);else if($('#ab').classList.contains('on'))renderAB();
+});
+$('#abShow').onclick=()=>showAB(!$('#ab').classList.contains('on'));
+$('#abClose').onclick=()=>showAB(false);
+if(window.ResizeObserver)new ResizeObserver(()=>fitAB()).observe($('#abgrid'));
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 {const de=document.documentElement;if(!(de.requestFullscreen||de.webkitRequestFullscreen))$('#fs').style.display='none'}
 $('#fs').onclick=()=>{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const p=$('#pre');const f=p.requestFullscreen||p.webkitRequestFullscreen;if(f)f.call(p)}};
@@ -837,11 +982,11 @@ $('#mon').onclick=()=>{
  const w=window.open('','lensMonitor','width=1280,height=720');
  if(!w){alert(L('팝업이 차단되었습니다. 브라우저 주소창에서 팝업을 허용한 뒤 다시 눌러 주세요.','The pop-up was blocked. Allow pop-ups in the address bar and try again.'));return}
  const html='<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모니터 — 렌즈 시뮬레이터</title><style>'+document.querySelector('style').textContent+'</style></head><body class="mon">'+BODY_HTML+'<scr'+'ipt>window.MON=true;</scr'+'ipt><scr'+'ipt>'+document.getElementById('mainjs').textContent+'</scr'+'ipt></body></html>';
- w.document.open();w.document.write(html);w.document.close();monWin=w;
+ w.document.open();w.document.write(html);w.document.close();monWin=w;w.focus();
 };
 
 /* ---------- WASD 이동 (프리뷰 위에 마우스가 있을 때, PC) ---------- */
-const keys=new Set();let hover=false,fast=false,home=null;
+const keys=new Set();let hover=false,fast=false,home=null,remote=false;
 function goHome(){st.camX=0;if(home){st.mode=home.mode;st.dist=home.dist;st.camZ=home.camZ;st.pzW=home.pzW;home=null}syncControls();dirty=true}
 function moveStep(dt){
  if(!keys.size)return;
@@ -853,16 +998,30 @@ function moveStep(dt){
 }
 $('#stage').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
 $('#stage').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hover=true});
-$('#stage').addEventListener('pointerleave',()=>{hover=false;keys.clear()});
+$('#stage').addEventListener('pointerleave',()=>{hover=false;if(!remote)keys.clear()});
+function keyDown(code,shift){
+ if(code==='KeyR'){keys.clear();clearPreset();goHome();return}
+ fast=shift;
+ if(!keys.has(code)){keys.add(code);if(!home)home={mode:st.mode,dist:st.dist,camZ:st.camZ,pzW:st.pzW};st.walk=false;clearPreset();dirty=true;moveStep(0.05)}
+}
+function keyUp(code,shift){keys.delete(code);fast=shift}
+/* 외부 모니터 창에서 누른 키는 메인 창의 상태를 움직인다 */
+window.__key={
+ down(code,shift){if(!remote){keys.clear();remote=true}keyDown(code,shift)},
+ up:keyUp,
+ clear(){keys.clear();remote=false},
+ step(dt){if(remote)moveStep(dt)}
+};
+const mainKey=()=>{const o=window.opener;return o&&!o.closed?o.__key:null};
 addEventListener('keydown',e=>{
- if(MON||!hover||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.code==='KeyR'){e.preventDefault();keys.clear();clearPreset();goHome();return}
- if(!/^Key[WASD]$/.test(e.code))return;
- e.preventDefault();fast=e.shiftKey;
- if(!keys.has(e.code)){keys.add(e.code);if(!home)home={mode:st.mode,dist:st.dist,camZ:st.camZ,pzW:st.pzW};st.walk=false;clearPreset();dirty=true;moveStep(0.05)}
+ if(e.ctrlKey||e.metaKey||e.altKey||!/^Key[WASDR]$/.test(e.code))return;
+ if(MON){const k=mainKey();if(k){e.preventDefault();k.down(e.code,e.shiftKey)}return}
+ if(!hover)return;
+ if(remote){keys.clear();remote=false}
+ e.preventDefault();keyDown(e.code,e.shiftKey);
 });
-addEventListener('keyup',e=>{keys.delete(e.code);fast=e.shiftKey});
-addEventListener('blur',()=>keys.clear());
+addEventListener('keyup',e=>{if(MON){const k=mainKey();if(k)k.up(e.code,e.shiftKey);return}keyUp(e.code,e.shiftKey)});
+addEventListener('blur',()=>{if(MON){const k=mainKey();if(k)k.clear()}else if(!remote)keys.clear()});
 
 /* ---------- 언어 전환 ---------- */
 function renderSite(){
@@ -872,7 +1031,7 @@ function renderSite(){
 }
 function applyLang(){
  document.documentElement.lang=LANG;
- document.title=MON?L('모니터 — 렌즈 시뮬레이터','Monitor — Lens Simulator'):L('렌즈·피사계심도·배율·노출 시뮬레이터 V1.7','Lens · Depth of Field · Magnification · Exposure Simulator V1.7');
+ document.title=MON?L('모니터 — 렌즈 시뮬레이터','Monitor — Lens Simulator'):L('렌즈·피사계심도·배율·노출 시뮬레이터 V1.8','Lens · Depth of Field · Magnification · Exposure Simulator V1.8');
  document.querySelectorAll('[data-en]').forEach(el=>{if(el._ko===undefined)el._ko=el.innerHTML;el.innerHTML=LANG==='en'?el.getAttribute('data-en'):el._ko});
  document.querySelectorAll('[data-en-title]').forEach(el=>{if(el._kot===undefined)el._kot=el.title;el.title=LANG==='en'?el.getAttribute('data-en-title'):el._kot});
  SENS.forEach((x,i)=>{if(sel.options&&sel.options[i])sel.options[i].textContent=LANG==='en'?x[2]:x[0]});
@@ -880,6 +1039,7 @@ function applyLang(){
  document.querySelectorAll('a.who').forEach(a=>a.title=L('메일 보내기','Send email'));
  renderSite();
  if(st.preset)showPresetHint();
+ if(typeof ab!=='undefined'&&$('#ab').classList.contains('on'))renderAB();
  dirty=true;
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('lenslab_lang',LANG)}catch(e){}applyLang()});
@@ -893,9 +1053,10 @@ function tick(ts){
   const o=window.opener;
   if(!o||o.closed||!o.__st){window.close();return}
   if(o.__lang&&o.__lang()!==LANG){LANG=o.__lang();applyLang()}
+  if(o.__key)o.__key.step(dt);
   const j=JSON.stringify(o.__st);if(j!==monLast){monLast=j;Object.assign(st,JSON.parse(j));dirty=true}
  }else{
-  moveStep(dt);
+  if(!remote)moveStep(dt);
   if(st.walk){const [a,b]=distRange();const lo=Math.max(a,1.2),hi=Math.min(b,10);st.dist+=walkDir*1.2*dt;
    if(st.dist>=hi){st.dist=hi;walkDir=-1}if(st.dist<=lo){st.dist=lo;walkDir=1}dirty=true}
   if(st.sway>0){st.phase+=dt*(st.sway/10)/0.5;dirty=true}
